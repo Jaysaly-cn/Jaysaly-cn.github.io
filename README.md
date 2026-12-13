@@ -15,6 +15,7 @@
 - `cases/field-ai.html`：农业 AI 工具的业务流程、个人职责与公开样例。
 - `demos/agent-workspace.html?view=helix` 提供可配置的工作流画布，支持并行、顺序、离线重试、回执核对与原件移交。用 `?view=coagents` 进入项目群，确认预算、查看原件、复核后验收或退回。前端以合成数据和确定性模板运行，刷新清空本轮状态。原手动部署和文档复核界面保存在 `demos/agent-steps.html`。
 - `demos/coagents.html`：旧入口自动转到当前工作台；早期原型与录屏保存在 `demos/coagents-legacy.html`。
+- 双工作台离线包位于 `assets/agent-workspaces.zip`。解压后直接打开任一 HTML 即可试用，项目案例和手动部署入口需联网。更新演示后，在 `everyday` 安装开发依赖，再从仓库根目录执行 `python demos/build-offline.py` 重新生成。
 - `node --test demos/agent-workspace.test.mjs`：验证步骤门槛、复核版本失效、旧稿留存与人工验收。
 - `cases/research.html`：SABridge 四模态方法、公开实现与复现条件。
 
