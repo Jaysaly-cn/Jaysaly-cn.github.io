@@ -1,116 +1,98 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="植保智能体交互原型：体验多意图路由、RAG 证据检索、诊断仲裁、主动追问和农药安全护栏。"
-    />
-    <meta name="theme-color" content="#155b39" />
-    <title>植保智能体｜俞凯杰</title>
-    <link rel="stylesheet" href="research.css" />
-  </head>
-  <body>
-    <header>
-      <div class="container nav">
-        <a class="brand" href="../">俞凯杰｜植保智能体</a>
-        <nav class="nav-links" aria-label="页面导航">
-          <a href="./">AI Demo Lab</a>
-          <a href="../#projects">返回个人主页</a>
-        </nav>
-      </div>
-    </header>
 
-    <main class="container">
-      <section class="hero">
-        <div>
-          <div class="eyebrow">Evidence-grounded agricultural agent</div>
-          <h1>先找证据，再给诊断</h1>
-          <p>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="植保智能体交互原型：体验多意图路由、RAG 证据检索、诊断仲裁、主动追问和农药安全护栏。" name="description"/>
+<meta content="#155b39" name="theme-color"/>
+<title>植保智能体｜俞凯杰</title>
+<link href="research.css" rel="stylesheet"/>
+<link href="../favicon.svg" rel="icon"/><link href="../site.css" rel="stylesheet"/><script defer="" src="../site.js"></script><link href="../sections.css" rel="stylesheet"/></head>
+<body class="lab-page" id="top"><a class="ky-skip" href="#content">跳到正文</a>
+<div class="ky-head" role="banner"><div class="ky-bar">
+<a aria-label="俞凯杰个人主页" class="ky-brand" href="../"><img alt="" height="38" src="../favicon.svg" width="38"/>Kaijie Yu</a>
+<nav aria-label="主导航" id="ky-nav"><a href="../">首页</a><a href="../#projects">精选项目</a><a href="../#experience">工作经历</a><a href="../#achievements">科研成果</a><a href="../#about">关于我</a><details class="ky-more"><summary>作品集 <svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></summary><div><a href="../ai/"><svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10"></path></svg>AI 产品陈列馆</a><a href="../everyday/"><svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path></svg>日用 AI 工具</a><a href="../demos/"><svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M9 3h6M10 3v7L3 20h18l-7-10V3M7 15h10"></path></svg>交互实验室</a></div></details></nav>
+<div class="ky-end"><a aria-label="GitHub 个人主页" class="ky-git" href="https://github.com/Jaysaly-cn"><svg aria-hidden="true" class="ky-icon" fill="currentColor" viewbox="0 0 24 24"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.11.79-.25.79-.55v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.52-1.35-1.29-1.7-1.29-1.7-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.74 1.27 3.4.97.1-.75.4-1.26.74-1.55-2.58-.29-5.3-1.29-5.3-5.74 0-1.27.46-2.31 1.2-3.13-.12-.29-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.2a11 11 0 0 1 5.84 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.6.24 2.79.12 3.08a4.5 4.5 0 0 1 1.2 3.13c0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.55A11.6 11.6 0 0 0 12 .7"></path></svg></a><a class="ky-contact" href="../#contact"><svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 5h18v14H3z M3 6l9 7 9-7"></path></svg>联系我</a>
+<button aria-controls="ky-nav" aria-expanded="false" aria-label="导航菜单" class="ky-toggle"><svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 7h18M3 17h18"></path></svg><svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div>
+</div><div class="ky-track"></div></div>
+<main class="container" id="content"><div class="crumb"><a href="./"><svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"></path></svg> 交互实验室</a></div>
+<section class="hero">
+<div>
+
+<h1>植保智能体</h1>
+<p>
             这个植保智能体把农业问答拆成可检查的工作流：提取田间信息、判断是否足够、检索知识卡、交叉仲裁候选结论，并在每次回答前执行安全校验。
           </p>
-        </div>
-        <aside class="prototype-note">
-          <strong>安全说明</strong>
+</div>
+<aside class="prototype-note">
+<strong>安全说明</strong>
           本页不调用大模型或外部 API，不提供农药剂量。真实生产决策应核对当地登记标签并咨询植保人员。
         </aside>
-      </section>
+</section>
+<section aria-label="植保智能体交互工作台" class="app-grid">
+<aside class="card control-card">
+<h2>田间描述</h2>
+<p class="muted">选择样例或修改文本，观察智能体如何决定“诊断、追问或拦截”。</p>
+<div class="field">
+<div class="field-head">快速样例</div>
+<div class="sample-chips">
+<button aria-pressed="true" class="chip" data-case="diagnosis" type="button">完整虫害线索</button>
+<button aria-pressed="false" class="chip" data-case="followup" type="button">信息不足</button>
+<button aria-pressed="false" class="chip" data-case="safety" type="button">用药剂量请求</button>
+</div>
+</div>
+<div class="field">
+<label for="query">用户输入</label>
+<textarea id="query" spellcheck="false"></textarea>
+</div>
+<button class="button full-button" id="analyze" type="button">启动智能体</button>
+<p class="source">输入仅在当前浏览器标签页中处理。</p>
+</aside>
+<div>
+<section class="card">
+<div class="card-head">
+<div>
+<h2>可解释执行链</h2>
+<p class="muted" id="run-status">等待输入</p>
+</div>
+</div>
+<div aria-label="智能体处理流程" class="pipeline">
+<div class="node" data-node="0">输入与槽位提取</div>
+<div class="node" data-node="1">意图路由</div>
+<div class="node" data-node="2">证据检索</div>
+<div class="node" data-node="3">诊断仲裁</div>
+<div class="node" data-node="4">安全校验与回答</div>
+</div>
+</section>
+<section aria-live="polite" class="card chart-card result-shell">
+<div class="result-empty" id="result-empty">
+<p>点击“启动智能体”，查看工作流与结构化结果。</p>
+</div>
+<div hidden="" id="result">
+<div class="result-badge" id="result-badge"></div>
+<h2 class="diagnosis-title" id="result-title"></h2>
+<p class="latin" id="result-latin"></p>
+<p id="result-summary"></p>
+<div class="evidence-grid">
+<article class="evidence-box">
+<h3 id="evidence-title">关键证据</h3>
+<ul id="evidence-list"></ul>
+</article>
+<article class="evidence-box">
+<h3 id="action-title">下一步</h3>
+<ul id="action-list"></ul>
+</article>
+</div>
+<div class="safety" id="safety-note"></div>
+<p class="source" id="source-note"></p>
+</div>
+</section>
+</div>
+</section>
+</main>
 
-      <section class="app-grid" aria-label="植保智能体交互工作台">
-        <aside class="card control-card">
-          <h2>田间描述</h2>
-          <p class="muted">选择样例或修改文本，观察智能体如何决定“诊断、追问或拦截”。</p>
-
-          <div class="field">
-            <div class="field-head">快速样例</div>
-            <div class="sample-chips">
-              <button class="chip" type="button" data-case="diagnosis" aria-pressed="true">完整虫害线索</button>
-              <button class="chip" type="button" data-case="followup" aria-pressed="false">信息不足</button>
-              <button class="chip" type="button" data-case="safety" aria-pressed="false">用药剂量请求</button>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="query">用户输入</label>
-            <textarea id="query" spellcheck="false"></textarea>
-          </div>
-
-          <button class="button full-button" id="analyze" type="button">启动智能体</button>
-          <p class="source">输入仅在当前浏览器标签页中处理。</p>
-        </aside>
-
-        <div>
-          <section class="card">
-            <div class="card-head">
-              <div>
-                <h2>可解释执行链</h2>
-                <p class="muted" id="run-status">等待输入</p>
-              </div>
-            </div>
-            <div class="pipeline" aria-label="智能体处理流程">
-              <div class="node" data-node="0">输入与槽位提取</div>
-              <div class="node" data-node="1">意图路由</div>
-              <div class="node" data-node="2">证据检索</div>
-              <div class="node" data-node="3">诊断仲裁</div>
-              <div class="node" data-node="4">安全校验与回答</div>
-            </div>
-          </section>
-
-          <section class="card chart-card result-shell" aria-live="polite">
-            <div class="result-empty" id="result-empty">
-              <p>点击“启动智能体”，查看工作流与结构化结果。</p>
-            </div>
-            <div id="result" hidden>
-              <div class="result-badge" id="result-badge"></div>
-              <h2 class="diagnosis-title" id="result-title"></h2>
-              <p class="latin" id="result-latin"></p>
-              <p id="result-summary"></p>
-
-              <div class="evidence-grid">
-                <article class="evidence-box">
-                  <h3 id="evidence-title">关键证据</h3>
-                  <ul id="evidence-list"></ul>
-                </article>
-                <article class="evidence-box">
-                  <h3 id="action-title">下一步</h3>
-                  <ul id="action-list"></ul>
-                </article>
-              </div>
-
-              <div class="safety" id="safety-note"></div>
-              <p class="source" id="source-note"></p>
-            </div>
-          </section>
-        </div>
-      </section>
-    </main>
-
-    <footer class="container">
-      Plant Protection Agent 交互可视化 · 多 Skill + RAG + EvidenceMatrix + Safety Guard · © 2026 俞凯杰
-    </footer>
-
-    <script>
+<script>
       const cases = {
         diagnosis: {
           query: "浙江水稻分蘖期出现枯鞘和枯心苗，剥开稻茎能看到蛀道和虫粪，请帮助判断。",
@@ -262,5 +244,5 @@
 
       selectCase(activeCase);
     </script>
-  </body>
+<div class="ky-footer" role="contentinfo"><span>© 2026 俞凯杰</span><a href="../">个人主页</a><a href="https://github.com/Jaysaly-cn">GitHub <svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="#top">回到顶部 <svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"></path></svg></a></div></body>
 </html>

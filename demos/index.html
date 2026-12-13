@@ -1,16 +1,14 @@
 <!DOCTYPE html>
+
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="俞凯杰 AI 工具交互 Demo：CoAgents、节肢动物检测、夜蛾识别、蛋白序列分析、农业世界模型与植保智能体。"
-    />
-    <meta name="theme-color" content="#0f172a" />
-    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-    <title>AI Demo Lab｜俞凯杰</title>
-    <style>
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="俞凯杰 AI 工具交互 Demo：CoAgents、节肢动物检测、夜蛾识别、蛋白序列分析、农业世界模型与植保智能体。" name="description"/>
+<meta content="#0f172a" name="theme-color"/>
+<link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
+<title>AI Demo Lab｜俞凯杰</title>
+<style>
       :root {
         --bg: #f4f7fb;
         --surface: #ffffff;
@@ -711,192 +709,170 @@
       }
       .case-reading-links{display:flex;gap:12px 24px;flex-wrap:wrap;align-items:center;margin:0 0 24px;padding:16px 0;border-top:1px solid var(--line,#dce4ed);border-bottom:1px solid var(--line,#dce4ed);font-size:13px}.case-reading-links strong{font-size:12px;color:#59677b}
     </style>
-  </head>
-  <body>
-    <header>
-      <div class="container nav">
-        <a class="brand" href="../">俞凯杰｜AI Demo Lab</a>
-        <a class="back-link" href="../#demos">← 返回个人主页</a>
-      </div>
-    </header>
+<link href="../site.css" rel="stylesheet"/><script defer="" src="../site.js"></script><link href="../sections.css" rel="stylesheet"/></head>
+<body class="lab-page" id="top"><a class="ky-skip" href="#content">跳到正文</a>
+<div class="ky-head" role="banner"><div class="ky-bar">
+<a aria-label="俞凯杰个人主页" class="ky-brand" href="../"><img alt="" height="38" src="../favicon.svg" width="38"/>Kaijie Yu</a>
+<nav aria-label="主导航" id="ky-nav"><a href="../">首页</a><a href="../#projects">精选项目</a><a href="../#experience">工作经历</a><a href="../#achievements">科研成果</a><a href="../#about">关于我</a><details class="ky-more"><summary>作品集 <svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></summary><div><a href="../ai/"><svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10"></path></svg>AI 产品陈列馆</a><a href="../everyday/"><svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path></svg>日用 AI 工具</a><a href="../demos/"><svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M9 3h6M10 3v7L3 20h18l-7-10V3M7 15h10"></path></svg>交互实验室</a></div></details></nav>
+<div class="ky-end"><a aria-label="GitHub 个人主页" class="ky-git" href="https://github.com/Jaysaly-cn"><svg aria-hidden="true" class="ky-icon" fill="currentColor" viewbox="0 0 24 24"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.11.79-.25.79-.55v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.52-1.35-1.29-1.7-1.29-1.7-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.74 1.27 3.4.97.1-.75.4-1.26.74-1.55-2.58-.29-5.3-1.29-5.3-5.74 0-1.27.46-2.31 1.2-3.13-.12-.29-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.2a11 11 0 0 1 5.84 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.6.24 2.79.12 3.08a4.5 4.5 0 0 1 1.2 3.13c0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.55A11.6 11.6 0 0 0 12 .7"></path></svg></a><a class="ky-contact" href="../#contact"><svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 5h18v14H3z M3 6l9 7 9-7"></path></svg>联系我</a>
+<button aria-controls="ky-nav" aria-expanded="false" aria-label="导航菜单" class="ky-toggle"><svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 7h18M3 17h18"></path></svg><svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div>
+</div><div class="ky-track"></div></div>
+<main class="container" id="content"><div class="crumb"><a href="../#demos"><svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"></path></svg> 研究与工具</a></div>
+<section class="hero">
+<div>
 
-    <main class="container">
-      <section class="hero">
-        <div>
-          <div class="eyebrow">Interactive product prototypes</div>
-          <h1>把模型能力，变成看得见的产品体验</h1>
-          <p>
-            选择一个真实业务场景，体验从输入、处理到结果解释的完整链路。所有交互均在浏览器本地完成。
-          </p>
-        </div>
-        <aside class="safe-note">
-          <strong>隐私说明</strong><br />
+<h1>交互实验室</h1>
+<p>选择一个场景，试用数字员工工作台、识别样例和研究原型。演示使用合成或预设数据。</p>
+</div>
+<aside class="safe-note">
+<strong>隐私说明</strong><br/>
           本页不会上传你输入的图片或序列，也不调用生产数据库。
         </aside>
-      </section>
-
-      <nav class="case-reading-links" aria-label="阅读完整案例"><strong>阅读案例</strong><a href="../cases/field-ai.html">农业 AI 工具 →</a><a href="coagents.html">CoAgents →</a><a href="../cases/research.html">SABridge →</a></nav>
-
-      <a class="coagents-feature" href="coagents.html" aria-label="查看 CoAgents Agent 运营闭环案例">
-        <div>
-          <span class="coagents-kicker">Featured project · CoAgents</span>
-          <strong>把 Agent 从能力选择带到可验收交付</strong>
-          <p>体验市场、设备、实例、任务、自动化触发、权限决策和人工验收如何组成一条可追溯的工作链。</p>
-        </div>
-        <span class="coagents-arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <section class="research-grid" aria-label="农业 AI 研究原型">
-        <a class="research-link" href="world-model.html">
-          <div>
-            <strong>AgriWorld 农业世界模型</strong>
-            <p>调节环境因子，比较玉米/大豆在同一初始状态下的反事实生长轨迹。</p>
-          </div>
-          <span class="research-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="research-link" href="pest-agent.html">
-          <div>
-            <strong>Plant Protection Agent</strong>
-            <p>查看多 Skill、证据检索、诊断仲裁与用药安全护栏如何协同工作。</p>
-          </div>
-          <span class="research-arrow" aria-hidden="true">↗</span>
-        </a>
-      </section>
-
-      <div class="tabs" role="tablist" aria-label="AI Demo 类型">
-        <button class="tab" id="tab-soybean" role="tab" aria-selected="true" aria-controls="soybean">
+</section>
+<nav aria-label="阅读完整案例" class="case-reading-links"><strong>阅读案例</strong><a href="../cases/field-ai.html">农业 AI 工具 →</a><a href="../cases/coagents.html">CoAgents →</a><a href="../cases/research.html">SABridge →</a></nav>
+<div class="lab-doors"><a class="art-helix" href="agent-workspace.html?view=helix"><canvas aria-hidden="true" data-art="helix"></canvas><strong>HeliX</strong>部署与激活数字员工 ↗</a><a class="art-coagents" href="agent-workspace.html?view=coagents"><canvas aria-hidden="true" data-art="coagents"></canvas><strong>CoAgents</strong>从项目群聊到人工验收 ↗</a></div>
+<section aria-label="农业 AI 研究原型" class="research-grid">
+<a class="research-link" href="world-model.html">
+<div>
+<strong>AgriWorld 农业世界模型</strong>
+<p>调节环境因子，比较玉米/大豆在同一初始状态下的反事实生长轨迹。</p>
+</div>
+<span aria-hidden="true" class="research-arrow">↗</span>
+</a>
+<a class="research-link" href="pest-agent.html">
+<div>
+<strong>Plant Protection Agent</strong>
+<p>查看多 Skill、证据检索、诊断仲裁与用药安全护栏如何协同工作。</p>
+</div>
+<span aria-hidden="true" class="research-arrow">↗</span>
+</a>
+</section>
+<div aria-label="AI Demo 类型" class="tabs" role="tablist">
+<button aria-controls="soybean" aria-selected="true" class="tab" id="tab-soybean" role="tab">
           节肢动物检测
         </button>
-        <button class="tab" id="tab-moth" role="tab" aria-selected="false" aria-controls="moth">
+<button aria-controls="moth" aria-selected="false" class="tab" id="tab-moth" role="tab">
           夜蛾智能识别
         </button>
-        <button class="tab" id="tab-protein" role="tab" aria-selected="false" aria-controls="protein">
+<button aria-controls="protein" aria-selected="false" class="tab" id="tab-protein" role="tab">
           蛋白序列分析
         </button>
-      </div>
-
-      <section class="panel active" id="soybean" role="tabpanel" aria-labelledby="tab-soybean">
-        <div class="workspace demo-workspace">
-          <article class="card">
-            <div class="card-head">
-              <div>
-                <h2>豆田节肢动物目标检测</h2>
-                <p class="muted">真实训练样例与 YOLO 格式标注，可视化目标定位链路。</p>
-              </div>
-              <button class="button run-demo" type="button">运行示例</button>
-            </div>
-            <div class="stage">
-              <img src="../assets/demo-soybean.jpg" alt="豆田节肢动物显微图像样例" />
-              <div class="detect-box" aria-hidden="true"><span>FS55 · 示例标注</span></div>
-            </div>
-          </article>
-          <aside class="card result-card">
-            <h3>处理流程</h3>
-            <ol class="pipeline">
-              <li><strong>图像标准化</strong>缩放并对齐到模型输入尺寸</li>
-              <li><strong>目标检测</strong>定位候选节肢动物区域</li>
-              <li><strong>结果解释</strong>输出类别与边界框</li>
-            </ol>
-            <div class="stats">
-              <div class="stat"><span>目标数量</span><strong>1</strong></div>
-              <div class="stat"><span>数据集标签</span><strong>FS55</strong></div>
-            </div>
-            <p class="disclaimer">红框来自仓库中的真实 YOLO 标注；本页不在浏览器中运行模型权重。</p>
-          </aside>
-        </div>
-      </section>
-
-      <section class="panel" id="moth" role="tabpanel" aria-labelledby="tab-moth" hidden>
-        <div class="workspace demo-workspace">
-          <article class="card">
-            <div class="card-head">
-              <div>
-                <h2>夜蛾科昆虫智能识别</h2>
-                <p class="muted">从标本图像到物种名称与分类信息的产品化展示。</p>
-              </div>
-              <button class="button run-demo" type="button">运行示例</button>
-            </div>
-            <div class="stage">
-              <img src="../assets/demo-moth.jpg" alt="斜纹夜蛾标本图像样例" />
-              <div class="moth-result">
-                <strong>Top-1：斜纹夜蛾</strong>
-                <em>Spodoptera litura</em>
-              </div>
-            </div>
-          </article>
-          <aside class="card result-card">
-            <h3>处理流程</h3>
-            <ol class="pipeline">
-              <li><strong>标本质检</strong>检查主体、背景与清晰度</li>
-              <li><strong>视觉分类</strong>提取细粒度形态特征</li>
-              <li><strong>物种映射</strong>关联分类与业务知识</li>
-            </ol>
-            <div class="taxonomy">
-              <span>分类路径</span><br />
+</div>
+<section aria-labelledby="tab-soybean" class="panel active" id="soybean" role="tabpanel">
+<div class="workspace demo-workspace">
+<article class="card">
+<div class="card-head">
+<div>
+<h2>豆田节肢动物目标检测</h2>
+<p class="muted">真实训练样例与 YOLO 格式标注，可视化目标定位链路。</p>
+</div>
+<button class="button run-demo" type="button">运行示例</button>
+</div>
+<div class="stage">
+<img alt="豆田节肢动物显微图像样例" src="../assets/demo-soybean.jpg"/>
+<div aria-hidden="true" class="detect-box"><span>FS55 · 示例标注</span></div>
+</div>
+</article>
+<aside class="card result-card">
+<h3>处理流程</h3>
+<ol class="pipeline">
+<li><strong>图像标准化</strong>缩放并对齐到模型输入尺寸</li>
+<li><strong>目标检测</strong>定位候选节肢动物区域</li>
+<li><strong>结果解释</strong>输出类别与边界框</li>
+</ol>
+<div class="stats">
+<div class="stat"><span>目标数量</span><strong>1</strong></div>
+<div class="stat"><span>数据集标签</span><strong>FS55</strong></div>
+</div>
+<p class="disclaimer">红框来自仓库中的真实 YOLO 标注；本页不在浏览器中运行模型权重。</p>
+</aside>
+</div>
+</section>
+<section aria-labelledby="tab-moth" class="panel" hidden="" id="moth" role="tabpanel">
+<div class="workspace demo-workspace">
+<article class="card">
+<div class="card-head">
+<div>
+<h2>夜蛾科昆虫智能识别</h2>
+<p class="muted">从标本图像到物种名称与分类信息的产品化展示。</p>
+</div>
+<button class="button run-demo" type="button">运行示例</button>
+</div>
+<div class="stage">
+<img alt="斜纹夜蛾标本图像样例" src="../assets/demo-moth.jpg"/>
+<div class="moth-result">
+<strong>Top-1：斜纹夜蛾</strong>
+<em>Spodoptera litura</em>
+</div>
+</div>
+</article>
+<aside class="card result-card">
+<h3>处理流程</h3>
+<ol class="pipeline">
+<li><strong>标本质检</strong>检查主体、背景与清晰度</li>
+<li><strong>视觉分类</strong>提取细粒度形态特征</li>
+<li><strong>物种映射</strong>关联分类与业务知识</li>
+</ol>
+<div class="taxonomy">
+<span>分类路径</span><br/>
               鳞翅目 → 夜蛾科 → 灰翅夜蛾属 → <strong>Spodoptera litura</strong>
-            </div>
-            <p class="disclaimer">图片与物种信息来自项目数据库；结果为已知样例记录，而非实时模型推理。</p>
-          </aside>
-        </div>
-      </section>
+</div>
+<p class="disclaimer">图片与物种信息来自项目数据库；结果为已知样例记录，而非实时模型推理。</p>
+</aside>
+</div>
+</section>
+<section aria-labelledby="tab-protein" class="panel" hidden="" id="protein" role="tabpanel">
+<div class="fasta-layout">
+<article class="card">
+<div class="card-head">
+<div>
+<h2>蛋白 FASTA 序列分析</h2>
+<p class="muted">在浏览器中解析序列并生成模型输入前的质量与组成概览。</p>
+</div>
+</div>
+<div aria-label="加载内置样例" class="sample-actions">
+<button class="sample-button" data-sample="allergen" type="button">加载致敏样例</button>
+<button class="sample-button" data-sample="non-allergen" type="button">加载非致敏样例</button>
+</div>
+<label for="fasta"><strong>FASTA 输入</strong></label>
+<textarea aria-describedby="fasta-privacy" id="fasta" spellcheck="false"></textarea>
+<div class="form-actions">
+<span class="privacy" id="fasta-privacy">输入只在当前浏览器标签页中处理。</span>
+<button class="button" id="analyze-fasta" type="button">分析序列</button>
+</div>
+<div class="error" hidden="" id="fasta-error" role="alert"></div>
+</article>
+<aside class="card">
+<div class="result-empty" id="protein-empty">
+<p>加载样例或粘贴 FASTA，<br/>查看序列特征与推理状态。</p>
+</div>
+<div class="sequence-result" hidden="" id="protein-result">
+<span class="sequence-label" id="sequence-label"></span>
+<h3 id="sequence-id"></h3>
+<div class="stats">
+<div class="stat"><span>序列长度</span><strong id="sequence-length"></strong></div>
+<div class="stat"><span>氨基酸种类</span><strong id="sequence-kinds"></strong></div>
+</div>
+<div class="feature">
+<div class="feature-head">
+<span>疏水性残基占比</span><strong id="hydrophobic-value"></strong>
+</div>
+<div class="bar"><span id="hydrophobic-bar"></span></div>
+</div>
+<div class="feature">
+<div class="feature-head">
+<span>带电残基占比</span><strong id="charged-value"></strong>
+</div>
+<div class="bar"><span id="charged-bar"></span></div>
+</div>
+<p class="disclaimer" id="protein-note"></p>
+</div>
+</aside>
+</div>
+</section>
+</main>
 
-      <section class="panel" id="protein" role="tabpanel" aria-labelledby="tab-protein" hidden>
-        <div class="fasta-layout">
-          <article class="card">
-            <div class="card-head">
-              <div>
-                <h2>蛋白 FASTA 序列分析</h2>
-                <p class="muted">在浏览器中解析序列并生成模型输入前的质量与组成概览。</p>
-              </div>
-            </div>
-            <div class="sample-actions" aria-label="加载内置样例">
-              <button class="sample-button" type="button" data-sample="allergen">加载致敏样例</button>
-              <button class="sample-button" type="button" data-sample="non-allergen">加载非致敏样例</button>
-            </div>
-            <label for="fasta"><strong>FASTA 输入</strong></label>
-            <textarea id="fasta" spellcheck="false" aria-describedby="fasta-privacy"></textarea>
-            <div class="form-actions">
-              <span class="privacy" id="fasta-privacy">输入只在当前浏览器标签页中处理。</span>
-              <button class="button" id="analyze-fasta" type="button">分析序列</button>
-            </div>
-            <div class="error" id="fasta-error" role="alert" hidden></div>
-          </article>
-
-          <aside class="card">
-            <div class="result-empty" id="protein-empty">
-              <p>加载样例或粘贴 FASTA，<br />查看序列特征与推理状态。</p>
-            </div>
-            <div class="sequence-result" id="protein-result" hidden>
-              <span class="sequence-label" id="sequence-label"></span>
-              <h3 id="sequence-id"></h3>
-              <div class="stats">
-                <div class="stat"><span>序列长度</span><strong id="sequence-length"></strong></div>
-                <div class="stat"><span>氨基酸种类</span><strong id="sequence-kinds"></strong></div>
-              </div>
-              <div class="feature">
-                <div class="feature-head">
-                  <span>疏水性残基占比</span><strong id="hydrophobic-value"></strong>
-                </div>
-                <div class="bar"><span id="hydrophobic-bar"></span></div>
-              </div>
-              <div class="feature">
-                <div class="feature-head">
-                  <span>带电残基占比</span><strong id="charged-value"></strong>
-                </div>
-                <div class="bar"><span id="charged-bar"></span></div>
-              </div>
-              <p class="disclaimer" id="protein-note"></p>
-            </div>
-          </aside>
-        </div>
-      </section>
-    </main>
-
-    <footer class="container">
-      静态交互原型 · 浏览器本地运行 · 不加载模型权重或生产数据库 · © 2026 俞凯杰
-    </footer>
-
-    <script>
+<script>
       const samples = {
         allergen:
           ">allergen_829\nVQGMVYCDTCRSANALGFMR",
@@ -1018,5 +994,5 @@
       activatePanel(location.hash.slice(1), false);
       fasta.value = samples.allergen;
     </script>
-  </body>
+<div class="ky-footer" role="contentinfo"><span>© 2026 俞凯杰</span><a href="../">个人主页</a><a href="https://github.com/Jaysaly-cn">GitHub <svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="#top">回到顶部 <svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"></path></svg></a></div></body>
 </html>
