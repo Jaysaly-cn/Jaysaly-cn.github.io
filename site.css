@@ -6,6 +6,11 @@
 :root{--ky:#2c55ef;--deep:#182032;--quiet:#576478;--rule:#e4e9f1;--fog:#f4f7fc;--font:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--wide:min(1180px,88%);--ease:cubic-bezier(.22,.75,.22,1)}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 .ky-icon{width:1.24em;height:1.24em;flex:none;vertical-align:-.2em;display:inline-block}
+.preview-slot{display:block;width:100%;position:relative;overflow:hidden}
+.preview-backup{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--deep);font-size:clamp(14px,1.3vw,20px);background:#f2f6ff;aspect-ratio:1.57;text-align:center;padding:15px}
+.preview-backup>svg{width:38px;height:38px;color:var(--ky)}
+.preview-backup>span{font-size:14px;color:var(--ky)}
+.home .browser .preview-slot,.home .browser .preview-slot img,.home .preview-backup{aspect-ratio:1440/920}
 body .ky-head,body .ky-footer{font:500 14px/1.5 var(--font);color:var(--deep);letter-spacing:0;text-align:left}
 body .ky-head{position:sticky;top:0;z-index:80;background:#ffffffed;backdrop-filter:blur(20px);border-bottom:1px solid #1427570e}
 .ky-head *,.ky-footer *{box-sizing:border-box}

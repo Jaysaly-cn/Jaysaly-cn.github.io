@@ -10,10 +10,10 @@
 
 案例与演示页面：
 
-- `cases/helix.html`：HeliX 数字员工运行平台、六服务职责、发布与执行生命周期，以及 2026-10-23 分项复现结果。
-- `cases/coagents.html`：CoAgents 0.41.0 数字同事协作、项目群聊、非作者复核、修订与人工验收。完整 HeliX / CoAgents 源码保留在私有仓库，本公开仓库仅存案例摘要。
+- `cases/helix.html` 介绍企业 Agent 任务编排、设备执行与回执追溯，提供串行分工和设备离线的场景入口。
+- `cases/coagents.html` 介绍群内分工、非作者复核与验收。0.65 的工程验证记录、0.64 隔离演示截图和 0.41 受控录屏分别标注。两款产品的完整源码仍保留在私有仓库。
 - `cases/field-ai.html`：农业 AI 工具的业务流程、个人职责与公开样例。
-- `demos/agent-workspace.html`：2026-11-04 重构的双产品工作台。HeliX 提供实例概览、部署进度与就绪检查；CoAgents 提供文档切换、修订、非作者复核、历史版本与人工验收。编辑及复核输入在切换时保留，支持键盘切换原件。采用合成数据和确定性模板。
+- `demos/agent-workspace.html?view=helix` 提供可配置的工作流画布，支持并行、顺序、离线重试、回执核对与原件移交。用 `?view=coagents` 进入项目群，确认预算、查看原件、复核后验收或退回。前端以合成数据和确定性模板运行，刷新清空本轮状态。原手动部署和文档复核界面保存在 `demos/agent-steps.html`。
 - `demos/coagents.html`：旧入口自动转到当前工作台；早期原型与录屏保存在 `demos/coagents-legacy.html`。
 - `node --test demos/agent-workspace.test.mjs`：验证步骤门槛、复核版本失效、旧稿留存与人工验收。
 - `cases/research.html`：SABridge 四模态方法、公开实现与复现条件。
@@ -35,7 +35,7 @@
 
 ## 本地预览
 
-录屏与界面更新：2026-11-03 录制的 `cases/coagents.html#demo-video` 提供当前 0.41.0 应用的后台浏览器录屏，使用固定协议回放与内存数据，展示群聊交互、人工登记交付和验收；`cases/helix.html#demo-video` 提供当前公开有限流程演示录屏。HeliX 已于 2026-11-04 按新版界面重录。两者均附 WebVTT 章节字幕与截图，未连接真实模型或设备。最新待处理入口截图来自 CoAgents 当前前端；HeliX 当前生产构建截图仅覆盖登录页，身份后端未接通。早期 `coagents-walkthrough.webm` 保留在历史原型页，未作为最新实机录屏使用。
+2026-12-14 更新了两套网页演示的后台浏览器录屏，见 `cases/helix.html#demo-video` 和 `cases/coagents.html#demo-video`。视频使用模拟数据，附 WebVTT 中文字幕。两页均在工程验证部分保留历史录屏及实机说明。首页和案例页使用 WebP 预览，必要时改用 PNG 或可点击的文本入口。
 
 在此目录运行：
 

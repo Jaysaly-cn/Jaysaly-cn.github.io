@@ -1,5 +1,42 @@
 {
-  "date": "2026-11-04",
+  "date": "2026-12-14",
+  "studio": {
+    "date": "2026-12-14",
+    "mode": "Headless recording of interactive browser demos with synthetic data and scripted responses. Session state resets on refresh. The separate platform recordings below are historical.",
+    "desktopCaptured": false,
+    "realModel": false,
+    "realDevice": false,
+    "sourceSha256": {
+      "demos/agent-workspace.html": "074020f091f1d4fd5ef2a5403854aabb7126286056cde5aee9c7ec6a95fe8e10",
+      "demos/agent-studio.css": "142a347370574f763c78b0600cc1d67f49546c240f60574b85fb876072aaa884",
+      "demos/agent-workspace-app.mjs": "d755ad68dfe86a56b3a58b46c6cc94ca7fbe3484fb6162631fa55bbf6cd09657",
+      "demos/agent-workspace-core.mjs": "864a1edbd367e88d8a3338088bd92773f11308f04fb319986725cd4a347f168d",
+      "demos/agent-workspace-flow.mjs": "0c96b08b93a53caf0dbace2fabe99481e1c1e82ac7075cdb82ebb4f7c386af99"
+    },
+    "videos": [
+      {
+        "video": "helix-studio.webm",
+        "bytes": 864183,
+        "sha256": "2115d968216d95ecab3a5d699c55d7f4c36a7e4861f1cd92920c0840a19c8859",
+        "resolution": [
+          1280,
+          886
+        ],
+        "durationSeconds": 30.0
+      },
+      {
+        "video": "coagents-studio.webm",
+        "bytes": 1132937,
+        "sha256": "e216dd523bc09716666eeb76b080a19923865489525fb899bed301d4fd740bde",
+        "resolution": [
+          1280,
+          886
+        ],
+        "durationSeconds": 30.166
+      }
+    ]
+  },
+  "archiveDate": "2026-11-04",
   "desktopCaptured": false,
   "realModel": false,
   "realDevice": false,

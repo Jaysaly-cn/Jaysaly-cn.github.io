@@ -45,6 +45,21 @@
   function select(buttons, selected) {
     for(const button of buttons) button.setAttribute('aria-pressed',String(button===selected));
   }
+  for(const image of all('img[data-preview]')) {
+    let retried=false;
+    const backup=image.previousElementSibling;
+    function recover(){
+      image.hidden=true;
+      backup.hidden=false;
+      if(!retried){
+        retried=true;
+        image.src=new URL(image.dataset.preview+'-studio.png',image.src).href;
+      }
+    }
+    image.addEventListener('load',()=>{image.hidden=false;backup.hidden=true});
+    image.addEventListener('error',recover);
+    if(image.complete&&!image.naturalWidth) recover();
+  }
   const picks=all('[data-pick]');
   for(const button of picks) button.onclick=()=>{
     select(picks,button);
@@ -66,12 +81,12 @@
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
       e.preventDefault();
       const helix=link.dataset.film==='helix';
-      const asset=helix?'assets/helix-public-workflow':'assets/coagents-platform-0.41';
-      $('#film-title').textContent=helix?'HeliX · 从部署到激活':'CoAgents · 从群聊到验收';
-      $('p',dialog).textContent=helix?'合成数据演示，未连接真实设备或模型。':'平台界面受控回放，交付由人工登记，未运行真实模型。';
-      player.poster=asset+'.png';
+      const asset=helix?'assets/helix-studio':'assets/coagents-studio';
+      $('#film-title').textContent=helix?'HeliX · 从分工到设备回执':'CoAgents · 从群聊到验收';
+      $('p',dialog).textContent='交互演示录屏，使用模拟数据与模板，未连接真实设备或模型。';
+      player.poster=asset+'.webp';
       player.src=asset+'.webm';
-      const track=Object.assign(document.createElement('track'),{kind:'captions',src:asset+'.vtt',srclang:'zh',label:'中文',default:true});
+      const track=Object.assign(document.createElement('track'),{kind:'captions',src:asset+'.vtt',srclang:'zh',label:'中文'});
       player.replaceChildren(track);
       dialog.showModal();
       player.play().catch(()=>{});
