@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <path id="glint" d="M0-12Q0-2 10 0 1 1 0 12-1 1-10 0-1-2 0-12Z"/>
+ <path id="rays" d="M-9-5-21-9M-4-10-12-22M3-12 2-23"/>
+ <path id="tick" d="M-9-1-2 6 11-9"/>
+ <path id="note" d="M-25-14Q-9-15 25-14M-25-1h43M-25 12l31-1"/>
+</defs>
+<symbol id="evidencebrief" viewBox="0 0 200 160">
+ <path fill="currentColor" d="m25 37 81-18 25 108-83 15z"/>
+ <g transform="rotate(-6 89 79)">
+ <path fill="#fffefa" d="M45 18q42-1 68 0l19 20-1 97-87-1Z"/><path d="m113 18-1 21 20-1M59 37h30M59 51h49M59 65h24m-26 48h36m-36 8h20"/>
+ <path fill="#99b8ff" d="M59 96h30" stroke="#99b8ff" stroke-width="9"/><path d="M59 95h32"/></g>
+ <path fill="currentColor" d="m138 101 12-10 34 35q4 13-11 13z"/>
+ <circle fill="#fffefa" cx="118" cy="76" r="37"/>
+ <circle fill="#99b8ff" cx="118" cy="76" r="30"/>
+ <path d="M99 77l24-4m-20 15 28-4m-27-19 31-5"/><path stroke="#fffefa" d="M103 61q7-7 15-7" stroke-width="4"/>
+ <path stroke="#fffefa" d="m156 108 19 20"/><use href="#rays" x="157" y="34" transform="rotate(58 157 34)"/><use stroke="#2a51e8" href="#glint" x="19" y="107"/>
+</symbol>
+<symbol id="supportops" viewBox="0 0 200 160">
+ <path stroke="#2a51e8" fill="#345afa" d="M80 27Q122 4 165 27q24 15 9 39l7 18-22-7-65 4Z"/>
+ <path fill="#fffefa" d="M51 47C10 50 6 108 40 122l-7 20 29-13q77 8 76-43-1-52-87-39Z"/>
+ <path d="M54 83v5m32-6v5m-31 13q17 19 32-1" stroke-width="4"/>
+ <path fill="currentColor" d="M31 81c-6-88 106-90 111-8l-9 4C123 7 37 13 40 80Z"/>
+ <g transform="rotate(-9 32 93)"><rect fill="#99b8ff" x="19" y="73" width="24" height="40" rx="10"/><path d="M31 74v37"/></g>
+ <g transform="rotate(8 136 89)"><rect fill="#99b8ff" x="125" y="68" width="25" height="43" rx="10"/><path d="M137 69v41"/></g>
+ <path d="M140 112q-2 25-42 9"/><rect fill="currentColor" x="83" y="116" width="21" height="9" rx="4" transform="rotate(8 93 121)"/>
+ <use stroke="#fffefa" href="#tick" x="152" y="47" stroke-width="5"/><use href="#rays" x="27" y="47"/><use stroke="#2a51e8" href="#glint" x="171" y="114"/>
+</symbol>
+<symbol id="meetingactions" viewBox="0 0 200 160">
+ <g transform="rotate(-6 100 80)">
+ <path fill="currentColor" d="M44 40h117l8 91H50Z"/><path fill="#fffefa" d="M44 35h110l-6 97H33Z"/>
+ <path fill="#99b8ff" d="M44 33h111l-3 28H40Z"/>
+ <path d="M61 21v24m29-25v24m33-24v23" stroke-width="6"/>
+ <path d="M55 80h13m10 0h12m11 0h12m11 0h12m-83 17h12m12 0h12m-37 16h12m13 0h11"/>
+ </g>
+ <circle fill="#fffefa" cx="137" cy="111" r="28"/><use stroke="#2a51e8" href="#tick" x="137" y="112" stroke-width="6"/>
+ <use href="#rays" x="168" y="32" transform="rotate(80 168 32)"/><use href="#glint" x="19" y="80"/>
+</symbol>
+<symbol id="contentbench" viewBox="0 0 200 160">
+ <g transform="rotate(-15 100 80)">
+ <path fill="currentColor" d="M49 85q-3 28 14 51h24l-9-50Z"/>
+ <path fill="#99b8ff" d="M66 61Q101 54 136 28l-1 99Q96 100 65 96Z"/>
+ <path fill="#fffefa" d="M39 59h30v39H39q-27-18 0-39Z"/><path d="M47 61v36M85 68l24-8"/>
+ <ellipse fill="#fffefa" cx="135" cy="78" rx="13" ry="50"/><path fill="currentColor" d="M123 66q17 1 14 14t-14 12Z"/>
+ <path d="M161 57l14-7m-12 25 20 1m-21 17 13 7"/>
+ </g><use href="#glint" x="52" y="42" stroke="#2a51e8"/><use href="#glint" x="150" y="130"/>
+</symbol>
+<symbol id="applytrack" viewBox="0 0 200 160">
+ <g transform="rotate(6 100 87)">
+ <path fill="#99b8ff" d="M31 60h136v67q0 7-7 7H39q-8 0-8-7Z"/>
+ <path d="M79 60V44h43v15" stroke-width="6"/>
+ <path fill="#fffefa" d="m43 100 6-74 80-7-6 92Z" transform="rotate(-11 85 60)"/>
+ <circle fill="currentColor" cx="61" cy="49" r="7"/><path d="M50 71q6-23 23-5m5-20 24-6M82 57l26-6"/>
+ <path fill="#99b8ff" d="M31 134 21 74q41-1 64 1l11 12h80l-11 47Z"/>
+ <rect fill="#fffefa" x="46" y="95" width="47" height="20" rx="3"/><path d="M56 105h26"/></g>
+ <use href="#rays" x="151" y="44" transform="rotate(63 151 44)"/>
+</symbol>
+<symbol id="inboxtotasks" viewBox="0 0 200 160">
+ <g transform="rotate(-9 100 80)"><path fill="#99b8ff" d="M30 69 98 18l69 51v65H29Z"/>
+ <path fill="#fffefa" d="M53 28h93v87H52Z"/>
+ <use href="#tick" x="76" y="56" stroke="#2a51e8"/><path d="M98 54h32M68 76h52"/>
+ <path fill="#fffefa" d="M29 69 97 108l70-39 1 65H29Z"/><path d="m31 133 49-33m86 34-51-35"/></g>
+ <use href="#rays" x="31" y="50"/><use href="#glint" stroke="#2a51e8" x="175" y="36"/>
+</symbol>
+<symbol id="databrief" viewBox="0 0 200 160">
+ <path d="M23 130q58-1 155 0M37 134V31"/>
+ <path fill="#fffefa" d="M55 129V91h23v38Z"/><path fill="currentColor" d="M92 129V75h24v54Z"/><path fill="#99b8ff" d="M130 129V50h24v79Z"/>
+ <path stroke="#2a51e8" d="m52 67 34-24 23 8 47-32m-19-1 21 1-6 19" stroke-width="4"/>
+ <use href="#glint" x="176" y="82"/><path d="M10 58h13M10 110h12"/>
+</symbol>
+<symbol id="studydeck" viewBox="0 0 200 160">
+ <rect fill="currentColor" x="42" y="39" width="111" height="83" rx="9" transform="rotate(-20 97 80)"/>
+ <rect fill="#99b8ff" x="47" y="40" width="111" height="85" rx="9" transform="rotate(-7 104 82)"/>
+ <g transform="rotate(9 112 90)"><rect fill="#fffefa" x="56" y="48" width="112" height="84" rx="9"/>
+ <path stroke="#2a51e8" stroke-width="6" d="M96 77c5-23 42-10 26 6-8 8-11 5-11 15m0 12v1"/><path d="M67 58h15m60 64h12"/></g>
+ <use href="#rays" x="163" y="39" transform="rotate(77 163 39)"/><use href="#glint" x="27" y="113"/>
+</symbol>
+<symbol id="feedbacklens" viewBox="0 0 200 160">
+ <g transform="rotate(-8 76 63)"><path fill="#fffefa" d="M70 25q-49 0-49 34 0 24 32 30l-7 21 29-17q52 2 52-33T70 25Z"/>
+ <path d="M48 53v4m28-5v4m-26 9q13 13 25 0" stroke-width="4"/></g>
+ <path fill="#99b8ff" d="M126 63q50-1 50 32 0 17-21 26l8 20-28-14q-54 1-54-32 0-30 45-32Z"/>
+ <path d="M108 94v1m19 0v1m18-1v1" stroke-width="8"/><use href="#rays" x="143" y="48" transform="rotate(60 143 48)"/>
+</symbol>
+<symbol id="changelens" viewBox="0 0 200 160">
+ <g transform="rotate(-6 65 74)"><rect fill="#fffefa" x="24" y="24" width="86" height="99" rx="6"/><use href="#note" x="65" y="58"/><path d="M47 92h21" stroke-width="5"/></g>
+ <g transform="rotate(8 133 86)"><rect fill="#99b8ff" x="88" y="40" width="84" height="96" rx="6"/><use href="#note" x="128" y="79"/>
+ <path d="M117 112h22m-11-11v22" stroke-width="5"/></g><use href="#glint" x="155" y="21"/>
+</symbol>
+<symbol id="evaldesk" viewBox="0 0 200 160">
+ <g transform="rotate(-7 97 79)"><rect fill="currentColor" x="45" y="24" width="108" height="118" rx="8"/><rect fill="#fffefa" x="51" y="26" width="96" height="110" rx="4"/>
+ <path fill="#99b8ff" d="M74 41V22h14q9-22 20 0h15v19Z"/><path d="M94 61h36M94 87h30m-30 25h36"/>
+ <use stroke="#2a51e8" href="#tick" x="73" y="61"/><use stroke="#2a51e8" href="#tick" x="73" y="111"/><path d="m67 81 13 13m0-14L66 94"/></g>
+ <use href="#glint" x="171" y="62"/><use href="#rays" x="33" y="88" transform="rotate(-50 33 88)"/>
+</symbol>
+</svg>

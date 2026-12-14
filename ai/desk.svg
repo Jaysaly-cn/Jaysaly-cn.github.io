@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 304" fill="none" stroke="#181920" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6">
+<title>趴在笔记本电脑后面的小猫正在看纸飞机</title>
+<style>
+.b{stroke:#2752e8}.ink{fill:#181920}.paper{fill:#fffefa}.blue{fill:#345afa}
+@media(prefers-reduced-motion:no-preference){
+#plane{animation:drift 5s ease-in-out infinite;transform-origin:505px 48px}
+#eyes{animation:blink 6s ease infinite;transform-origin:0 118px}
+#steam{animation:rise 3s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(5px,-6px) rotate(3deg)}}
+@keyframes blink{0%,55%,60%,100%{transform:scaleY(1)}57%{transform:scaleY(.08)}}
+@keyframes rise{50%{transform:translate(2px,-6px);opacity:.28}}
+}
+</style>
+<path d="M25 265Q225 262 394 265L603 264m10 0h12M74 277l65-1m272 1 43-1m51 5 35-1" stroke-width="2.7"/>
+<!-- A looping flight path -->
+<path class="b" d="M358 123C446 116 486 35 449 31C411 26 426 114 532 61" stroke-width="2.8" stroke-dasharray="7 9"/>
+<g id="plane" class="b"><path fill="#fffefa" d="m494 42 100-26-44 71-18-26-12 13 3-24z"/><path fill="#345afa" d="m523 50 71-34-62 45-12 13z"/><path d="m566 86 13-16m-7 23 5-6M485 34l11-3" stroke-width="2.6"/></g>
+<path class="b" d="m112 71 8 25m-18-8 26-9m-19-4 15 16m-16 1 15-19M55 186l3 13m-9-5 15-3"/>
+<path d="M191 36l-3-15m-14 28-14-12m16 27-16-2m192-18 10-13m1 28 16-8"/>
+<!-- Ink cat, tail and raised paw -->
+<path class="ink" d="M200 253C170 228 177 191 208 169C174 145 181 110 196 88Q190 15 205 21Q225 31 246 63Q272 54 304 61Q346 11 351 33Q357 51 347 94Q371 142 336 168Q368 189 366 259L196 263Z"/>
+<path class="ink" d="M218 262C171 267 128 253 120 218C110 174 158 166 144 145C133 132 112 146 117 158C123 176 91 179 90 154C89 112 148 99 167 133C190 173 134 194 147 217Q158 239 210 235"/>
+<path d="M97 137l21 8m25-21-9 12m21 63-22-10" stroke="#fffefa" stroke-width="3"/>
+<path d="M203 72q-2-29 1-32l16 23M320 65l21-22-2 34" stroke="#fffefa" stroke-width="2.8"/>
+<g id="eyes" stroke-width="2.4">
+<ellipse class="paper" cx="258" cy="116" rx="18" ry="21"/><ellipse class="paper" cx="307" cy="112" rx="18" ry="21"/>
+<ellipse class="ink" cx="265" cy="112" rx="7" ry="11"/><ellipse class="ink" cx="314" cy="108" rx="7" ry="11"/>
+</g>
+<path d="m278 129 9-1-4 5zM283 133q1 10-9 8m9-8q3 10 11 5m-66-12-27-4m28 12-29 5m131-18 16-5m-15 12 17 2" stroke="#fffefa" stroke-width="2.6"/>
+<path d="m201 122-34-6m38 23-38 7m179-30 32-11m-32 25 36 4" stroke-width="2.6"/>
+<path class="paper" d="M237 211q4-37 34-48 21 16 42-1 18 12 19 40l-32 55h-60Z"/>
+<!-- Laptop and paw -->
+<path class="paper" d="M169 250q-5 2 3 10l12 5 248-1q12-1 13-15Z"/>
+<path class="blue" d="M254 249 288 160q2-9 12-9l165-5q10 0 6 12l-29 91Z"/>
+<path d="M265 247l32-87m3-1 111-4" stroke="#fffefa" stroke-width="2.1"/>
+<path d="m360 184 7 28m-21-11 34-6m-28-8 22 21m-23 4 23-29" stroke="#fffefa" stroke-width="5.6"/>
+<path class="paper" d="M187 246q1-27 30-28 29-1 27 26 0 7-11 6l-37 1q-10 0-9-5Z"/>
+<path d="M204 250q-1-8 3-12m15 11q-1-9 3-12m-27 21h29" stroke-width="2.8"/>
+<!-- Books and pencil -->
+<g transform="rotate(-3 100 252)">
+<path class="paper" d="M32 237q-9 0-9 13t9 11h114q-6-10 0-24Z"/><path class="blue" d="M46 216h86q14 1 12 13-1 9-12 8H46z"/><path d="M43 248h89m-80 6 34-1" stroke-width="2"/>
+<path class="paper" d="m50 216-17-2 14-9 66-15q9 0 5 10z"/><path d="m47 205 3 11m53-23 3 10"/></g>
+<path class="paper" d="M551 222q35-20 34 6-1 22-38 21l2-9q25-1 25-11 1-8-19 2z"/>
+<path class="paper" d="M487 207q30 5 70-1l-5 47q-1 14-33 12-27 0-28-13z"/>
+<path d="M488 207q35-10 69-1m-47 21v5m20-6v5m-20 9q11 12 21-1" stroke-width="3.2"/>
+<path id="steam" class="b" d="M510 189c-16-19 18-21 2-43m19 39c-9-13 12-17 4-28"/>
+<path class="b" d="M587 147q0 17 14 17-13 2-14 17-2-15-15-17 13-2 15-17Z" stroke-width="2.8"/>
+</svg>
