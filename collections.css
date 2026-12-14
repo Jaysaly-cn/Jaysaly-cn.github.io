@@ -1,0 +1,90 @@
+/* Additions to the shared ink gallery for Everyday and Lab. */
+.daily-index .desk h1 svg{width:111%;left:-4%;bottom:-.08em}
+.actions a.jump-samples{padding:9px 0;background:none;color:var(--quiet);font-size:14px}
+.actions a.jump-samples:hover{color:var(--ky)}
+.collection-head .discovery-controls{display:flex}
+.discovery-controls label{width:100%}
+.sample-matches{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:30px;font-size:15px;color:var(--ky)}
+.sample-matches button:hover{text-decoration:underline;text-underline-offset:4px}
+.sample-matches:not([hidden])~.exhibits:has(>.exhibit:not([hidden])){margin-top:16px}
+.bench [role=tabpanel]{scroll-margin-top:60px}
+.exhibit.core:nth-child(2){background:#fff4d6}
+.exhibit.compact{grid-column:span 3;padding:28px 30px}
+.compact .sheet p{max-width:67%}
+.compact .sketch{width:30%;margin:0 -4px 6px 12px}
+.exhibit h2 small{display:inline-block;vertical-align:middle;font-weight:500;letter-spacing:0;font-size:15px;margin-left:12px;color:var(--quiet)}
+.links>span{font-size:13px;font-weight:400;color:var(--quiet);margin-left:auto}
+.curation a,.bench-heading a{color:var(--ky);font-size:14px;font-weight:600}
+.curation a+a{margin-left:20px}
+.curation a:hover,.bench-heading a:hover{text-decoration:underline;text-underline-offset:4px}
+.lab-page{--blue:var(--ky);--text:var(--deep);--muted:var(--quiet);--line:var(--rule);--shadow:none}
+.lab-page .bench{margin-top:54px}
+.bench-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bench-heading h2{font-size:28px;letter-spacing:-.03em}
+.bench>p{font-size:14px;color:var(--quiet);margin-top:6px}
+.bench .tabs{margin:18px 0;border:none;border-bottom:1px solid #c9cac9;display:flex;gap:32px;border-radius:0;padding:0;box-shadow:none;background:none}
+.bench .tab{font-size:15px;padding:12px 0;position:relative;font-weight:600;color:var(--quiet)}
+.bench .tab[aria-selected=true]{color:var(--ky);background:none}
+.bench .tab[aria-selected=true]:after{content:"";position:absolute;height:4px;left:-2px;right:-2px;bottom:-2px;border-radius:62% 41% 52% 21%;transform:rotate(-1deg);background:var(--ky)}
+.bench .card{border:1.5px solid #caccce;border-radius:15px}
+.bench .stage{background:#f5f6fa}
+.bench .panel{margin-bottom:0}
+.bench .button{border-radius:8px;font-size:15px}
+.bench .panel h2{font-size:21px}
+.bench .panel .stats{gap:10px}
+.bench .panel .stat{background:#edf3ff}
+.bench .panel .stat strong{font-size:24px}
+.bench .panel .disclaimer{margin-top:16px;background:#fff6e2;color:#684c1c}
+.bench .panel textarea{font:14px/1.6 Consolas,monospace}
+.bench .panel ol{padding-left:0}
+/* The six daily tools keep their own controls and responsive layout. */
+body.daily-tool{background:#fffefa;--deep:#191a20;--ky:#234ae0;--quiet:#50525a;--line:#d5d6d7}
+.daily-tool .ky-head{background:#fffefaf5}
+.daily-tool .hero>.ink-symbol{position:absolute;left:0;top:31px;width:98px;height:auto;color:var(--deep)}
+.daily-tool .panel{border:1.5px solid #caccce;border-radius:15px;box-shadow:none}
+.daily-tool .panel h2{letter-spacing:-.02em}
+.daily-tool .facts span{background:#edf3ff;color:#324578}
+.daily-tool main button:not(.secondary):not(.subtle){border-radius:8px}
+@media(min-width:1021px) and (max-width:1150px){
+ .exhibit.compact{padding:22px}
+ .exhibit h2 small{font-size:14px;margin-left:9px}
+}
+@media(max-width:1020px){
+ .compact .sheet p{max-width:none;clear:both}
+ .exhibit.compact{padding:22px}
+ .exhibit h2 small{display:block;font-size:14px;line-height:1.45;margin:4px 0 0}
+ .lab-page .actions{gap:14px;font-size:14px}
+ .lab-page .actions a:first-child{padding:10px 12px}
+ .lab-page .actions>*{gap:5px}
+}
+@media(min-width:701px) and (max-width:820px){
+ .lab-page .desk{grid-template-columns:52% 48%}
+ .lab-page .actions{gap:12px}
+ .lab-page .actions>*{font-size:13px}
+}
+@media(max-width:700px){
+ .exhibit.compact{padding:21px}
+ .exhibit h2 small{display:inline-block;margin:0 0 0 9px}
+ .compact .sketch{width:31%;margin:-5px -5px 8px 5px}
+ .lab-page .actions{gap:18px}
+ .bench .tabs{gap:16px;justify-content:space-between}
+ .bench .tab{font-size:clamp(12px,3.55vw,15px)}
+ .bench-heading h2{font-size:24px}
+ .lab-page .bench{margin-top:40px}
+ .bench .panel h2{font-size:19px}
+}
+@media(max-width:740px){
+ .daily-tool .hero>.ink-symbol{top:22px;width:60px}
+ .daily-tool .hero h1{margin-left:67px}
+}
+@media(max-width:380px){
+ .exhibit.compact{padding:16px}
+ .lab-page .actions{gap:12px}
+ .lab-page .actions>*{font-size:13px}
+ .lab-page .actions svg{width:17px}
+ .lab-page .actions a:first-child{padding:10px}
+ .filters{gap:11px}
+ .bench .tabs{gap:6px}
+ .exhibit h2 small{font-size:13px}
+ .curation a+a{margin-left:10px}
+}

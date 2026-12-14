@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 304" fill="none" stroke="#181920" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6">
+<title>戴着耳机的黑猫翻开一本书，身旁放着早餐和手机</title>
+<style>
+.b{stroke:#2752e8}.ink{fill:#181920}.paper{fill:#fffefa}.blue{fill:#345afa}
+@media(prefers-reduced-motion:no-preference){
+#pulse{animation:drift 4.2s ease-in-out infinite;transform-origin:center}
+#eyes{animation:blink 5s ease infinite;transform-origin:0 118px}
+@keyframes drift{50%{transform:translate(1px,-7px) rotate(1deg)}}
+@keyframes blink{0%,55%,60%,100%{transform:scaleY(1)}57%{transform:scaleY(.08)}}
+}
+</style>
+<path d="M25 265Q225 262 394 265L603 264m10 0h12M74 277l65-1m272 1 43-1m51 5 35-1" stroke-width="2.7"/>
+<defs>
+<path id="star" d="M0-15Q0-1 13 0 1 1 0 15-1 1-13 0-1-2 0-15Z"/>
+<path id="rays" d="M-8-4l-11-3m15-3-7-10M3-12l2-11"/>
+</defs>
+<!-- Music and a morning radio -->
+<g class="b" id="pulse">
+ <path d="M50 156C21 112 72 87 90 114S62 163 66 117Q70 74 157 74" stroke-dasharray="6 10" stroke-width="2.8"/>
+ <g transform="rotate(-12 189 58)" fill="#345afa"><path d="M177 73V39l36-5v31m-36-16 36-5V34l-36 5Z"/><ellipse cx="169" cy="73" rx="8" ry="6"/><ellipse cx="205" cy="65" rx="8" ry="6"/></g>
+ <path d="M472 93V53q11 14 22 13"/><ellipse cx="462" cy="94" rx="10" ry="7" fill="#345afa"/>
+</g>
+<use class="b" href="#star" x="114" y="46"/><use href="#rays" x="534" y="124" transform="rotate(58 534 124)"/>
+<!-- The reader -->
+<path class="ink" d="M237 254q-13-60 28-86-45-21-26-86-4-55 5-57 9 2 44 38 32-13 65-3 31-37 47-37 6 2 2 65 21 59-26 80 37 25 20 85Z"/>
+<path stroke="#fffefa" stroke-width="2.7" d="m248 68 1-26 19 21m109-4 17-18-1 28m-136 57-23-4m23 11-27 4m148-11 38-5m-38 12 38 6"/>
+<path class="paper" d="M223 115c-5-140 192-144 194 0l-10 2c-2-122-174-119-173-1Z"/>
+<g class="blue"><rect x="208" y="90" width="38" height="71" rx="16" transform="rotate(-6 227 125)"/><rect x="394" y="87" width="38" height="71" rx="16" transform="rotate(6 413 122)"/></g>
+<path d="m222 93 5 66m194-68-5 65M201 99l-5 9m4 10-1 7m244-24 3 10m-3 9-1 4"/>
+<g id="eyes" stroke-width="2">
+ <ellipse class="paper" cx="294" cy="114" rx="19" ry="21"/><ellipse class="paper" cx="345" cy="114" rx="19" ry="21"/>
+ <ellipse class="ink" cx="299" cy="121" rx="7.5" ry="11"/><ellipse class="ink" cx="340" cy="121" rx="7.5" ry="11"/>
+</g>
+<path stroke="#fffefa" stroke-width="2.7" d="m316 133 8 .5-4 4zM320 137q-1 10-10 6m10-6q1 10 10 6"/>
+<!-- Book and bookmark -->
+<path class="paper" d="M321 186q-53-33-111-21l14 22 97 55 96-55 11-23q-54-12-107 22Z"/>
+<path class="blue" d="M320 188q44-16 118-17l-26 83q-43 0-86 10l-18-1q-39-10-87-9l-21-82q62-2 120 16Z"/>
+<path d="m316 191 1 68m-8-70 2 67m16-67-2 68m44-84 5 37 11-11 11 7-5-35" class="paper"/>
+<path stroke="#fffefa" d="M243 190q16 0 43 7m-39 3 25 4" stroke-width="3"/>
+<path class="paper" d="M203 202c5-14 40-7 32 7 11 5 3 23-8 22-24 0-32-14-24-29Zm234-4c-9-9-35 2-31 13-9 10 4 22 17 18 21-5 24-23 14-31Z"/>
+<path d="m222 205 13 4m-15 5 14 5m172-8 14-6m-10 14 13-6" stroke-width="2.6"/>
+<!-- Toast and a plate -->
+<path class="paper" d="M62 232 50 196c-32-18 25-66 59-47q30 10 13 30l17 48Z"/>
+<path d="M73 221 61 191q-18-11 16-28t37 1l-5 11 16 45M71 181l5-3m9 12 2-3m10-18 2-2" stroke-width="2.5"/>
+<path class="ink" d="M120 226c-6-44 66-59 70-3"/>
+<path class="paper" d="M136 217q-2-15 10-19"/>
+<path class="paper" d="M36 224q64 7 154-2-12 42-71 41H95q-43 0-59-39Z"/>
+<path class="b" d="m54 236 114-1m-97 11 83-1"/>
+<use class="b" href="#star" x="163" y="150"/>
+<!-- Phone on its stand and a little sprout -->
+<path class="ink" d="m474 261 22-40 24 40Z"/>
+<g transform="rotate(9 526 193)">
+<rect class="paper" x="492" y="128" width="72" height="131" rx="13"/><rect class="blue" x="501" y="145" width="54" height="91" rx="4"/>
+<path d="M521 137h17m-15 110h12"/>
+<path stroke="#fffefa" d="M511 192v5m8-17v26m9-35v43m9-30v16m9-11v6"/>
+</g>
+<path d="M584 230q-5-21 7-48m-6 28-14-16"/>
+<path class="ink" d="M586 201q-1-26 29-34-5 29-29 34zm-4 8q-19-4-18-24 18 6 18 24Z"/>
+<path class="paper" d="M559 225h50l-5 39-41-1Z"/><path d="M560 235h46"/>
+</svg>

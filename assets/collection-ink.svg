@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<defs>
+<path id="star" d="M0-12Q0-2 10 0 1 1 0 12-1 1-10 0-1-2 0-12Z" stroke="#2850ee"/>
+<path id="rays" d="M-9-5-21-9M-4-10-12-22M3-12 2-23"/>
+</defs>
+<symbol id="snaptext" viewBox="0 0 200 160">
+ <g transform="rotate(-8 96 77)">
+ <path fill="currentColor" d="M48 23h104v119H48Z"/>
+ <path fill="#fffefa" d="M41 16h83l22 24v95H41Z"/><path d="m124 16-1 24h23M60 102h65m-65 14h43"/>
+ <path d="M59 57V46h14m55 12V46h-15M59 78v12h14m55-12v12h-14" stroke="#2850ee" stroke-width="4"/>
+ <path d="M80 60v-5h26v5M93 55v25m-6 0h12" stroke-width="5"/>
+ <path d="M30 70h130" stroke="#2850ee" stroke-width="3"/>
+ </g>
+ <use href="#star" x="170" y="46"/><use href="#rays" x="35" y="33"/>
+</symbol>
+<symbol id="cutout" viewBox="0 0 200 160">
+ <g transform="rotate(7 103 83)">
+ <rect fill="#fffefa" x="35" y="24" width="128" height="106" rx="10" stroke-dasharray="6 8"/>
+ <path fill="#9dbaff" d="m39 107 34-41 24 31 16-19 31 30Z"/>
+ <circle fill="currentColor" cx="118" cy="50" r="11"/>
+ </g>
+ <path fill="#fffefa" d="m46 88 10 10-11 38-5-14-14-5z"/>
+ <path d="m46 88-5-22m16 27 12-10" stroke="#2850ee"/>
+ <path d="m128 110 52-40m-41 38 6-50" stroke-width="6"/>
+ <g fill="#91b4ff"><circle cx="117" cy="117" r="14"/><circle cx="138" cy="131" r="14"/></g>
+ <path d="M111 116a6 6 0 1 1 12 3 6 6 0 1 1-12-3m21 14a6 6 0 1 1 12 3 6 6 0 1 1-12-3" fill="#fffefa"/>
+ <use href="#star" x="21" y="42"/>
+</symbol>
+<symbol id="clipscribe" viewBox="0 0 200 160">
+ <g transform="rotate(-9 92 70)">
+ <path d="M85 102v33m-25 1h49M41 64q0 42 42 42t43-44" stroke-width="6"/>
+ <rect x="54" y="14" width="59" height="80" rx="28" fill="#9dbaff"/>
+ <path d="M56 37h15m-17 13h18M55 63h15m28-26h13M96 50h17M98 63h14"/>
+ </g>
+ <path d="M130 34v18m11-30v41m11-32v24m12-16v10" stroke="#2850ee" stroke-width="5"/>
+ <rect x="105" y="86" width="72" height="49" rx="9" fill="#fffefa"/>
+ <path d="M118 106h17m10 0h17m-44 12h32"/>
+ <use href="#rays" x="38" y="45"/>
+</symbol>
+<symbol id="readalong" viewBox="0 0 200 160">
+ <path fill="#9dbaff" d="M19 48q46-1 81 13 32-17 81-13l-1 87q-39-5-80 5-45-10-80-4Z"/>
+ <path fill="#fffefa" d="M28 34q46-2 72 15 38-19 72-16l-1 88q-42-5-71 12-34-16-71-10Z"/>
+ <path d="M100 49v84m-55-27 35 3m39 0 38-4"/>
+ <path d="m46 89 15-32 14 35m-24-11 20 2m64-28v39m-16-27 32-4v18l-32 4Z" stroke-width="4"/>
+ <path fill="#335bfa" d="M82 34V15l9 5 9-5v27Z"/>
+ <use href="#star" x="166" y="20"/>
+</symbol>
+<symbol id="pantry" viewBox="0 0 200 160">
+ <path fill="#fffefa" d="M51 87C10 64 43 23 68 42c8-33 60-29 64 7 30-10 50 16 24 39Z"/>
+ <path d="m59 65 15 6m-2-26 7 6m19-8 8-7m8 27 12 3m-26 1-5 5"/>
+ <path fill="#9dbaff" d="M23 79q62 8 153 0-12 59-73 59-67 0-80-59Z"/>
+ <path d="M73 135v8h57v-9M36 97q59 7 128 0"/>
+ <path d="m126 80 37-65m-24 64 43-52" stroke-width="5"/>
+ <use href="#rays" x="40" y="36"/><use href="#star" x="183" y="110"/>
+</symbol>
+<symbol id="dayplan" viewBox="0 0 200 160">
+ <path fill="#fffefa" d="m32 47 44-12 49 17 42-16 13 84-49 18-58-18-53 11Z"/>
+ <path d="m76 36-3 84m52-67 6 84"/>
+ <path d="M41 108c-9-34 25-46 46-18s45 11 63-4" stroke="#2850ee" stroke-dasharray="6 8"/>
+ <path fill="#9dbaff" d="M136 89s-29-28-29-48q1-27 30-27c32 1 42 36-1 75Z"/>
+ <circle cx="136" cy="42" r="11" fill="#fffefa"/>
+ <path d="m35 104 13 12m-13-1 12-13" stroke-width="4"/>
+ <use href="#star" x="53" y="25"/>
+</symbol>
+<symbol id="helix" viewBox="0 0 200 160">
+ <path d="M25 92V51q0-12 13-12h114q13 0 13 13v59q0 12-12 12H76M98 42v72" stroke-width="4"/>
+ <path d="m60 31 10 8-10 8m30 30 8 10 8-10m34 38-10 8 10 8"/>
+ <g transform="rotate(-6 32 107)"><rect x="10" y="86" width="53" height="46" rx="9" fill="currentColor"/><path d="m27 98 18 11-18 10Z" fill="#fffefa" stroke="#fffefa"/></g>
+ <rect x="76" y="16" width="44" height="44" rx="10" fill="#fffefa"/>
+ <path d="m84 38 7-7m-7 7 7 7m21-7-7-7m7 7-7 7m-4-18-7 21" stroke="#2850ee"/>
+ <g transform="rotate(6 158 89)"><rect fill="#9dbaff" x="121" y="63" width="66" height="48" rx="6"/><path d="m141 87 10 9 16-21" stroke-width="5"/></g>
+ <path fill="#fffefa" d="m84 103 29 18-14 3-5 17Z"/>
+ <use href="#rays" x="29" y="27"/><use href="#star" x="172" y="24"/>
+</symbol>
+<symbol id="coagents" viewBox="0 0 200 160">
+ <g transform="rotate(-6 74 61)"><path fill="#fffefa" d="M27 29q44-9 88-6 15 1 14 18l-2 38q-1 10-14 13l-49 1-27 14 3-18Q22 91 21 78l-1-38q0-9 7-11Z"/>
+ <circle cx="54" cy="51" r="10" fill="currentColor"/><path d="M36 77q13-25 32-1ZM80 46h33M81 58h22"/></g>
+ <g transform="rotate(5 131 103)"><path fill="#9dbaff" d="M91 67h77q13 0 13 14v34q0 14-13 13h-11l4 15-29-15H90q-12-1-12-14V81q0-14 13-14Z"/>
+ <path d="M95 88h28m-28 12h18"/><circle cx="147" cy="92" r="10" fill="#fffefa"/><path d="M128 116q16-25 36 0Z" fill="#fffefa"/></g>
+ <use href="#star" x="54" y="132"/><use href="#rays" x="152" y="46" transform="rotate(78 152 46)"/>
+</symbol>
+<symbol id="world" viewBox="0 0 200 160">
+ <path d="M97 88q-4-40-26-52m26 40q8-30 30-35" stroke-width="5"/>
+ <path d="M91 57Q31 67 34 21q51-3 57 36Z" fill="#9dbaff"/><path d="M103 60q5-44 58-43-4 49-58 43Z" fill="#fffefa"/>
+ <path d="m58 36 29 19m19 2 28-23"/>
+ <path fill="#fffefa" d="M28 102Q94 68 170 99q-9 45-73 45-58 0-69-42Z"/>
+ <path d="M30 103q62 17 138-3M100 87q-41 16-7 56m20-56q28 25-6 56m-52-52q-19 17 9 46m78-44q18 16-14 45M51 131q50-10 96-3"/>
+ <use href="#star" x="179" y="71"/>
+</symbol>
+<symbol id="plant" viewBox="0 0 200 160">
+ <path fill="#fffefa" d="M85 141Q26 113 29 46q43 0 63-26 23 21 64 21 4 76-71 100Z"/>
+ <path fill="#9dbaff" d="M64 103Q41 55 124 48q8 63-60 55Z"/>
+ <path d="m53 116 53-51M78 92l1-20m9 10 15-1"/>
+ <circle fill="#fffefa" cx="133" cy="109" r="30"/><path d="m119 108 10 11 17-22" stroke-width="6" stroke="#2850ee"/>
+ <use href="#rays" x="159" y="31" transform="rotate(70 159 31)"/>
+</symbol>
+</svg>

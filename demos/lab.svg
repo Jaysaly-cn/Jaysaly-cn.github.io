@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 304" fill="none" stroke="#181920" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6">
+<title>戴圆眼镜的黑猫在工作台上观察一台小机器人</title>
+<style>
+.b{stroke:#2752e8}.ink{fill:#181920}.paper{fill:#fffefa}.blue{fill:#345afa}
+@media(prefers-reduced-motion:no-preference){
+#pulse{animation:drift 4.2s ease-in-out infinite;transform-origin:center}
+#eyes{animation:blink 5s ease infinite;transform-origin:0 118px}
+@keyframes drift{50%{transform:translate(1px,-7px) rotate(1deg)}}
+@keyframes blink{0%,55%,60%,100%{transform:scaleY(1)}57%{transform:scaleY(.08)}}
+}
+</style>
+<path d="M25 265Q225 262 394 265L603 264m10 0h12M74 277l65-1m272 1 43-1m51 5 35-1" stroke-width="2.7"/>
+<defs>
+<path id="star" d="M0-15Q0-1 13 0 1 1 0 15-1 1-13 0-1-2 0-15Z"/>
+<path id="rays" d="M-8-4l-11-3m15-3-7-10M3-12l2-11"/>
+</defs>
+<!-- A loose circuit and a signal -->
+<path d="M47 164C14 116 95 117 112 75m51-32q28-12 53 5m216 28q65-55 125-24" class="b" stroke-dasharray="6 10" stroke-width="2.7"/>
+<use class="b" href="#star" x="57" y="93"/><use class="b" href="#star" x="593" y="74"/>
+<g id="pulse">
+<path class="paper" d="M104 72q-23-41 19-55c35-8 59 32 33 55l-5 19-33 1Z"/>
+<path class="blue" d="m117 86 37-1-5 19-24 1Z"/>
+<path d="M129 86q-3-35-12-27-4 12 15 0t15 3l-6 23m-23 10 34-1m-41-60q7-11 19-11" stroke-width="2.8"/>
+<path class="b" d="M84 55H68m21-18-11-7m99 5 13-10m-11 33 15 1"/>
+</g>
+<!-- Black cat -->
+<path class="ink" d="M187 263q-18-66 58-95-33-28-14-82-9-72 1-68 22 6 53 47 27-9 60 0 42-47 51-38 6 4-2 70 13 55-32 73 58 26 55 93Z"/>
+<path stroke="#fffefa" stroke-width="2.7" d="m239 69-2-31 24 25m107 6 21-23-4 31m-138 49-31-5m30 11-31 6m169-8 20-5m-21 12 23 5"/>
+<path d="M222 122l-28-5m26 20-29 5m209-17 20-6m-19 22 18 5"/>
+<g transform="rotate(5 312 119)">
+<path class="paper" d="M241 110q-10-42 45-36 36 2 31 44-5 29-42 27-33 1-34-35ZM327 114q-4-40 33-40 41 2 37 42-4 31-37 30-34-3-33-32Z"/>
+<circle cx="279" cy="110" r="32" class="b"/><circle cx="362" cy="110" r="30" class="b"/>
+<path d="M314 104q8-11 16-1"/>
+<g id="eyes" class="ink"><ellipse cx="293" cy="116" rx="8" ry="13"/><ellipse cx="376" cy="116" rx="8" ry="13"/></g>
+<path d="M258 102q3-10 11-12m73 11 10-10" stroke-width="3"/>
+<path stroke="#fffefa" d="M316 132h9l-5 4zm4 4q-1 13-12 10m12-10q0 12 10 10" stroke-width="2.8"/>
+</g>
+<path class="paper" d="M257 260q24-106 72-77 32 20 28 80Z"/>
+<!-- Control deck -->
+<path class="paper" d="M132 258 174 225h172l36 36-3 4H133Z"/>
+<path d="m161 254 26-21m-5 21 19-19m82 18 13-13 21 14h-33m43-13 10 11m-51-4 47-1"/>
+<path class="paper" d="M204 226c-3-37 63-35 60-2q2 12-10 11l-39-1q-11 1-11-8Z"/>
+<path d="M222 233q-2-10 4-14m14 15 3-13"/>
+<path d="M52 255C13 168 163 162 122 210c-32 38-82-43-24-55 46-9 64 42 100 59"/>
+<path class="blue" d="M32 237h72l19 26H18Z"/><path class="paper" d="m56 239-1-47h11l1 47Z"/>
+<circle class="blue" cx="60" cy="178" r="19"/><path stroke="#fffefa" d="M49 172q2-6 8-6"/>
+<path d="m94 251 8 0"/>
+<!-- Friendly desktop robot -->
+<path d="M505 141v-34m-10 9 11 10"/>
+<circle class="blue" cx="506" cy="100" r="9"/>
+<use href="#rays" x="501" y="84"/><path class="b" d="M524 88l8-8m-4 20 14-1"/>
+<path class="paper" d="M472 181h72l11 76-94 1Z"/>
+<path class="ink" d="M452 253q12-8 39 1v10h-44Zm67 11v-12q34-9 44 12Z"/>
+<rect class="paper" x="425" y="151" width="161" height="38" rx="11"/>
+<rect class="blue" x="438" y="131" width="137" height="80" rx="21"/>
+<rect class="paper" x="451" y="144" width="109" height="52" rx="17"/>
+<path d="M477 163v9m54-9v9m-38 1q12 19 23 0" stroke-width="5"/>
+<path d="M464 219q-26 19-44-11m125 13q37 28 55-16" stroke-width="8"/>
+<path class="paper" d="M397 180q-19 26 14 36 35-5 22-35l-10 17-15-2ZM588 190l10 10 11-6 1-14q21 14 5 28t-30-2Z"/>
+<path class="b" d="M489 222h36v18h-36zM497 231h8m10 0h2"/>
+<use class="b" href="#star" x="154" y="134"/>
+</svg>
