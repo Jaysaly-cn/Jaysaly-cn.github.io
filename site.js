@@ -80,14 +80,25 @@
     for(const link of all('[data-film]')) link.onclick=e=>{
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
       e.preventDefault();
-      const helix=link.dataset.film==='helix';
-      const asset=helix?'assets/helix-studio':'assets/coagents-studio';
-      $('#film-title').textContent=helix?'HeliX · 从分工到设备回执':'CoAgents · 从群聊到验收';
-      $('p',dialog).textContent='交互演示录屏，使用模拟数据与模板，未连接真实设备或模型。';
-      player.poster=asset+'.webp';
-      player.src=asset+'.webm';
-      const track=Object.assign(document.createElement('track'),{kind:'captions',src:asset+'.vtt',srclang:'zh',label:'中文'});
-      player.replaceChildren(track);
+      const id=link.dataset.film;
+      const saveful=id==='saveful';
+      const asset='assets/'+id+'-studio';
+      $('#film-title').textContent={helix:'HeliX · 从分工到设备回执',coagents:'CoAgents · 从群聊到验收',saveful:'Saveful · 从收藏到使用'}[id];
+      const note=$('p',dialog);
+      note.textContent=saveful?'早期原型与情景演示，锁屏提醒为概念画面。':'交互演示录屏，使用模拟数据与模板，未连接真实设备或模型。';
+      player.replaceChildren();
+      if(saveful){
+        const more=document.createElement('a');
+        more.href='https://jaysaly-cn.github.io/Saveful/?lang=zh';
+        more.textContent='分段观看 ↗';
+        note.append(more);
+        player.poster='assets/saveful/roadshow-zh.jpg';
+        player.src='https://jaysaly-cn.github.io/Saveful/saveful.mp4';
+      }else{
+        player.poster=asset+'.webp';
+        player.src=asset+'.webm';
+        player.append(Object.assign(document.createElement('track'),{kind:'captions',src:asset+'.vtt',srclang:'zh',label:'中文'}));
+      }
       dialog.showModal();
       player.play().catch(()=>{});
     };
@@ -130,7 +141,7 @@
       return;
     }
     // Project-specific silhouettes: twisted spring, linked loops, expanding fan, leaf veins.
-    const tint={helix:219,coagents:165,'11agents':304,'field-ai':82}[type];
+    const tint={helix:219,coagents:165,saveful:260,'11agents':304,'field-ai':82}[type];
     c.translate(736,220);
     c.globalCompositeOperation='lighter';
     function line(t,point,n=100){
@@ -152,6 +163,16 @@
       for(const sign of [-1,1]) for(let j=0;j<74;j++){
         const t=j/73,a=t*tau;
         line(t,u=>[sign*96+(138+33*Math.cos(a))*Math.cos(u*tau),sign*10+(102+40*Math.cos(a))*Math.sin(u*tau)+Math.sin(a)*34+sign*56*Math.cos(u*tau)]);
+      }
+    }else if(type==='saveful'){
+      c.rotate(.23);
+      for(let j=0;j<85;j++){
+        const t=j/84;
+        line(t,u=>{
+          const k=1-.42*t, a=tau*u;
+          const squircle=x=>Math.sign(x)*Math.pow(Math.abs(x),.52);
+          return [154*k*squircle(Math.cos(a))+130*t-64,208*k*squircle(Math.sin(a))-128*t+60];
+        },180);
       }
     }else if(type==='11agents'){
       for(let j=0;j<97;j++){

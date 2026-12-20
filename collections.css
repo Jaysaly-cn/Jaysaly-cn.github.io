@@ -88,3 +88,18 @@ body.daily-tool{background:#fffefa;--deep:#191a20;--ky:#234ae0;--quiet:#50525a;-
  .exhibit h2 small{font-size:13px}
  .curation a+a{margin-left:10px}
 }
+
+.lab-page #saveful{background:#f0edff;grid-column:1/-1}
+.lab-page #saveful .sketch{width:clamp(94px,14%,152px);margin:-7px 4% 0}
+.lab-page #saveful .sheet p{max-width:75%}
+@media(max-width:1020px){.lab-page #saveful .sheet p{clear:none;max-width:72%}}
+@media(max-width:700px){
+ .lab-page #saveful .sketch{width:29%;margin:-4px -5px 6px 4px}
+ .lab-page #saveful .sheet p{clear:both;max-width:100%}
+ .lab-page .filters{gap:13px}
+}
+@media(max-width:380px){
+ .lab-page .filters{gap:9px}.lab-page .filters button{font-size:12px}
+ .lab-page .directory summary{gap:2px}
+ .lab-page .links{gap:10px}
+}

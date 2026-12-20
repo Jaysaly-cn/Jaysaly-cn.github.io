@@ -160,3 +160,43 @@ html:not(.js) .switcher{display:none}
  #contact{flex-direction:column;align-items:start;margin-top:32px;padding:30px 22px 40px;font-size:14px}.mail{font-size:15px}
 }
 @media(max-width:390px){.ky-title span{display:none}.primary-actions{gap:10px}.primary-actions .ky-btn{padding:10px 12px}.switcher button{padding:3px 7px}.play small{display:none}.work-links{font-size:13px}.availability{gap:8px}}
+
+/* Three featured products share the first row and hero switcher. */
+.art-saveful{background:linear-gradient(112deg,#271657,#533ad3 68%,#9e8cff)}
+.home .sf-phones{display:flex;justify-content:center;gap:3%;padding:6% 3%;background:linear-gradient(148deg,#e7e4ff,#b9b1f7);overflow:hidden;aspect-ratio:1440/920;box-sizing:border-box}
+.home .sf-phones img{display:block;width:29%;height:auto;align-self:flex-start;border-radius:12px;border:2px solid white;aspect-ratio:390/844;box-shadow:0 10px 20px #2b1c7933}
+.home .sf-phones img:nth-child(2){margin-top:-3%}
+#film p{flex-wrap:wrap;gap:8px}
+#film p a{color:var(--ky)}
+@media(min-width:981px){
+ .works:not(.compact){grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 24px}
+ .works:not(.compact) .work{grid-column:span 2;display:flex;flex-direction:column}
+ .works:not(.compact) .print{aspect-ratio:1.94}
+ .works:not(.compact) .print small{font-size:3.8cqw}
+ .works:not(.compact) .work-body{flex:1;display:flex;flex-direction:column}
+ .works:not(.compact) .work-links{margin-top:auto;gap:10px clamp(10px,1.15vw,22px);font-size:clamp(13px,1.1vw,14px)}
+ .works:not(.compact) .work-links a{gap:4px}
+ .works:not(.compact) .work:nth-child(n+4){grid-column:span 3;display:grid;grid-template-columns:36% 1fr;gap:5%;align-items:center;padding-top:24px;border-top:1px solid var(--rule)}
+ .works:not(.compact) .work:nth-child(n+4) .print{aspect-ratio:1.45;border-radius:13px}
+ .works:not(.compact) .work:nth-child(n+4) h3{font-size:11cqw;text-shadow:0 2px 9px #16213d55}
+ .works:not(.compact) .work:nth-child(n+4) small{font-size:5.6cqw}
+ .works:not(.compact) .work:nth-child(n+4) .work-body{padding:0}
+ .works:not(.compact) .work:nth-child(n+4) p{font-size:14px;margin-bottom:10px}
+}
+@media(min-width:741px) and (max-width:980px){
+ .works:not(.compact){grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 18px}
+ .works:not(.compact) .work:nth-child(n+4){grid-column:1/-1;display:grid;grid-template-columns:31% 1fr;align-items:center;gap:22px}
+ .works:not(.compact) .work:nth-child(n+4) .work-body{padding:0}
+ .works:not(.compact) .work:nth-child(-n+3),.works:not(.compact) .work:nth-child(-n+3) .work-body{display:flex;flex-direction:column}
+ .works:not(.compact) .work:nth-child(-n+3) .work-body{flex:1}
+ .works:not(.compact) .work-links{gap:10px;font-size:13px;margin-top:auto}
+ .works:not(.compact) .work:nth-child(-n+3) .work-links a:not(:last-child) svg{display:none}
+ .works:not(.compact) .work-links a{gap:3px}
+ .works:not(.compact) .print small{font-size:5cqw}
+ .works:not(.compact) .work-body p{font-size:14px}
+ .switcher button{padding:5px 8px}
+ .play small{display:none}
+}
+@media(min-width:981px) and (max-width:1040px){.switcher button{padding:5px 11px}}
+@media(max-width:410px){.switcher button{padding:5px 7px}.play small{display:none}.play{gap:4px}}
+@media(max-width:360px){.switcher button{padding:5px;font-size:11px}.play span{width:24px;height:24px}.switcher{gap:0}}
