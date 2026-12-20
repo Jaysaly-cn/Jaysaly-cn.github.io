@@ -83,7 +83,7 @@
       const id=link.dataset.film;
       const saveful=id==='saveful';
       const asset='assets/'+id+'-studio';
-      $('#film-title').textContent={helix:'HeliX · 从分工到设备回执',coagents:'CoAgents · 从群聊到验收',saveful:'Saveful · 从收藏到使用'}[id];
+      $('#film-title').textContent={helix:'HeliX · 任务编排、设备重试与移交',coagents:'CoAgents · 改稿复核与交付验收',saveful:'Saveful · 从收藏到使用'}[id];
       const note=$('p',dialog);
       note.textContent=saveful?'早期原型与情景演示，锁屏提醒为概念画面。':'交互演示录屏，使用模拟数据与模板，未连接真实设备或模型。';
       player.replaceChildren();
@@ -95,15 +95,79 @@
         player.poster='assets/saveful/roadshow-zh.jpg';
         player.src='https://jaysaly-cn.github.io/Saveful/saveful.mp4';
       }else{
-        player.poster=asset+'.webp';
-        player.src=asset+'.webm';
-        player.append(Object.assign(document.createElement('track'),{kind:'captions',src:asset+'.vtt',srclang:'zh',label:'中文'}));
+        const more=document.createElement('a');
+        more.href='cases/'+id+'.html#demo-video';
+        more.textContent='分段观看 ↗';
+        note.append(more);
+        player.poster='assets/'+id+'-film.jpg';
+        for(const type of ['mp4','webm']){
+          const src=asset+'.'+type+(type==='webm'?'?v=2':'');
+          player.append(Object.assign(document.createElement('source'),{type:'video/'+type,src}));
+        }
+        player.append(Object.assign(document.createElement('track'),{kind:'captions',src:asset+'.vtt?v=2',srclang:'zh',label:'中文'}));
+        player.load();
       }
       dialog.showModal();
       player.play().catch(()=>{});
     };
     dialog.addEventListener('close',()=>{player.pause();player.removeAttribute('src');player.replaceChildren();player.load()});
     dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+  }
+  const movie=$('#demo-video .case-video');
+  const cues=all('[data-film-start]');
+  if(movie && cues.length){
+    // A cold media load can discard a seek until byte ranges are available.
+    let target=null, loadingCopy=false, triedCopy=false;
+    // Some static preview servers only support full downloads, without Range.
+    async function makeSeekable(){
+      const src=movie.currentSrc;
+      if(loadingCopy || triedCopy || !src.startsWith(location.origin+'/'))return;
+      triedCopy=true;
+      loadingCopy=true;
+      try{
+        const response=await fetch(src,{cache:'force-cache'});
+        if(response.status!==200)return;
+        const file=await response.blob();
+        if(target===null || movie.currentSrc!==src || (movie.seekable.length && movie.seekable.end(0)>=target))return;
+        const start=target;
+        target=null;
+        movie.src=URL.createObjectURL(file);
+        movie.currentTime=start;
+        await movie.play();
+      }catch { /* Keep the native controls available if the download fails. */ }
+      finally {loadingCopy=false}
+    }
+    function seekWhenReady(){
+      if(target===null || movie.seeking)return;
+      const end=movie.seekable.length ? movie.seekable.end(movie.seekable.length-1) : 0;
+      if(end<target){
+        if(!end && movie.readyState>=3 && movie.currentTime>.2)makeSeekable();
+        return;
+      }
+      if(Math.abs(movie.currentTime-target)>.75)movie.currentTime=target;
+      target=null;
+    }
+    for(const event of ['progress','canplay','seeked','timeupdate'])movie.addEventListener(event,seekWhenReady);
+    movie.addEventListener('pause',()=>{target=null});
+    for(const cue of cues)cue.onclick=e=>{
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||movie.error)return;
+      e.preventDefault();
+      triedCopy=false;
+      target=Number(cue.dataset.filmStart);
+      movie.currentTime=target;
+      seekWhenReady();
+      movie.play().catch(error=>{if(error.name!=='AbortError' && movie.error)location.assign(cue.href)});
+      if(matchMedia('(max-width:980px)').matches)movie.scrollIntoView({block:'center'});
+    };
+    const mark=()=>{
+      const current=cues.findLast(cue=>Number(cue.dataset.filmStart)<=movie.currentTime);
+      for(const cue of cues){
+        if(cue===current)cue.setAttribute('aria-current','time');
+        else cue.removeAttribute('aria-current');
+      }
+    };
+    movie.addEventListener('timeupdate',mark);
+    mark();
   }
   const copy=$('[data-copy]');
   if(copy && navigator.clipboard) {
