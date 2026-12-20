@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Saveful｜交互样例 · 俞凯杰</title>
-<meta name="description" content="用 Saveful 公开版内置样例，尝试从视频中选择商品、核对时间点和合并采购清单。">
+<title>Saveful｜移动端交互 · 俞凯杰</title>
+<meta name="description" content="在 Saveful 移动端交互版中，用截图找回橙咖配方，比较相机、跟做饮品、规划西湖散步。">
 <link rel="canonical" href="https://jaysaly-cn.github.io/demos/saveful.html">
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="../site.css?v=saveful"><script defer src="../site.js?v=saveful"></script>
-<link rel="stylesheet" href="../saveful.css"><script defer src="saveful.js"></script>
+<link rel="stylesheet" href="saveful-mobile.css?v=2"><script type="module" src="saveful.js?v=2"></script>
 </head><body class="sf-demo" id="top">
 <a class="ky-skip" href="#case-content">跳到正文</a>
 <div class="ky-head" role="banner"><div class="ky-bar">
@@ -16,26 +16,23 @@
 <button aria-controls="ky-nav" aria-expanded="false" aria-label="导航菜单" class="ky-toggle"><svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 7h18M3 17h18"></path></svg><svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div>
 </div><div class="ky-track"></div></div>
 <main id="case-content" tabindex="-1">
-<div class="sf-back"><a href="../cases/saveful.html">← Saveful 项目案例</a><a href="../cases/saveful.html#demo-video">观看路演 · 01:17 ↗</a></div>
-<header class="sf-brand"><i><svg class="ky-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M6 3h12v18l-6-4-6 4zM10 7l4 2-4 2z"/></svg></i><h1 translate="no">Saveful</h1><span>交互样例</span></header>
-<div class="sf-choose"><nav aria-label="切换样例"><a href="#compare">相机对比</a><a href="#shop">饮品采购</a></nav><button type="button" id="reset">重置样例</button></div>
-<noscript>试用需要启用 JavaScript。也可<a href="https://jaysaly-cn.github.io/Saveful/?lang=zh">直接观看路演</a>。</noscript>
-<section class="sf-task" id="compare" hidden>
-<div class="sf-panel"><span class="sf-kicker">收藏 01　/　旅行相机测评</span><h2>哪台相机更适合随身带？</h2>
-<p>一条视频里介绍了三台相机。选两台或三台，比较重量和价格。</p>
-<div id="options"></div>
-</div>
-<div class="sf-panel result"><div class="sf-row"><h2>比较结果</h2><select id="sort" aria-label="排序方式"><option value="g">重量从轻到重</option><option value="-g">重量从重到轻</option><option value="usd">价格从低到高</option><option value="-usd">价格从高到低</option></select></div>
-<div id="results" aria-live="polite"></div>
-<div class="sf-source" id="source" hidden></div></div>
-</section>
-<section class="sf-task" id="shop" hidden>
-<div class="sf-panel"><span class="sf-kicker">收藏 02　/　野餐饮品教程</span><h2>今天想做哪一杯？</h2>
-<p>选一种或两种饮料，勾选家里已有的食材。</p>
-<div id="drinks"></div><h3>家里已有</h3><div id="pantry"></div></div>
-<div class="sf-panel result"><div class="sf-row"><h2>还需要买</h2><button type="button" id="download">下载清单 ↓</button></div><div id="groceries" aria-live="polite"></div></div>
-</section>
-<p class="sf-disclosure">网页根据 <a href="https://github.com/Jaysaly-cn/Saveful/blob/main/backend/scripts/demo.py">Saveful 公开样例</a> 复现两项交互。相机为虚构型号，时间点对应样例记录。此页不调用模型，刷新后重置。<a href="https://github.com/Jaysaly-cn/Saveful/blob/main/README.zh-CN.md">运行完整原型 ↗</a></p>
-</main>
 
+<div class="mobile-head"><a href="../cases/saveful.html">‹ 项目案例</a><span>本地样例 · 无模型</span><select id="jump" aria-label="切换体验场景"><option value="library">收藏库</option><option value="ask">截图问答</option><option value="compare">相机对比</option><option value="shop">饮品跟做</option><option value="map">西湖散步</option></select></div>
+<section class="guide">
+<div class="wordmark"><i><img src="../assets/saveful/mark.svg" alt=""></i><b translate="no">Saveful</b><span>个人端 · 交互版</span></div>
+<h1>只记得视频里的一步，<br>也能找回<em>那几秒。<svg viewBox="0 0 185 14" aria-hidden="true"><path d="M3 12Q69 -2 180 6M32 12Q105 4 167 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></em></h1>
+<nav class="scenes" aria-label="体验场景">
+<button id="ask" data-go="ask"><i></i><span><strong>截图问配方</strong>橙汁倒好了，加多少浓缩咖啡？</span></button>
+<button id="compare" data-go="compare"><i></i><span><strong>比较测评里的相机</strong>挑两台，看看哪台更轻、更便宜。</span></button>
+<button id="shop" data-go="shop"><i></i><span><strong>跟做两杯夏日饮料</strong>合并采购清单，勾掉家里已有的食材。</span></button>
+<button id="map" data-go="map"><i></i><span><strong>沿着白堤逛西湖</strong>查看步行路线，到一站就标记一站。</span></button>
+</nav>
+<p class="note">基于公开样例与路演复现。操作保存在本机，问答通过样例匹配，不上传文件或调用模型。</p>
+<div class="out"><a href="../cases/saveful.html">阅读案例</a><a href="../cases/saveful.html#demo-video">观看路演 · 01:17 ↗</a><a href="https://github.com/Jaysaly-cn/Saveful">项目源码 ↗</a></div>
+</section>
+<section id="device" aria-label="Saveful 移动端">
+<div id="screen" tabindex="-1"><noscript>试用需要开启 JavaScript。<a href="../cases/saveful.html#demo-video">也可观看路演</a>。</noscript></div>
+<div id="dock"></div><div id="toast" role="status"></div>
+</section>
+</main>
 <div class="ky-footer" role="contentinfo"><span>© 2026 俞凯杰</span><a href="../">个人主页</a><a href="https://github.com/Jaysaly-cn">GitHub <svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="#top">回到顶部 <svg aria-hidden="true" class="ky-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"></path></svg></a></div></body></html>

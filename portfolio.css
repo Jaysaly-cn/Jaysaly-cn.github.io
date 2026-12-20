@@ -200,3 +200,14 @@ html:not(.js) .switcher{display:none}
 @media(min-width:981px) and (max-width:1040px){.switcher button{padding:5px 11px}}
 @media(max-width:410px){.switcher button{padding:5px 7px}.play small{display:none}.play{gap:4px}}
 @media(max-width:360px){.switcher button{padding:5px;font-size:11px}.play span{width:24px;height:24px}.switcher{gap:0}}
+
+.print .audience{position:absolute;left:7%;top:10%;font:600 clamp(10px,3.1cqw,14px)/1.8 var(--font);color:white;background:#0716373d;border:1px solid #ffffff45;border-radius:2em;padding:0 .8em}
+.art-saveful .audience{background:#fff;color:#4a34b9}
+.art-saveful h3 img{display:inline-block;height:.99em;vertical-align:-.12em;margin-right:.25em}
+.art-saveful h3 small{letter-spacing:.01em}
+.print:has(.audience) h3{top:56%}
+@media(max-width:760px){
+ .compact .print .audience{position:static;display:inline-block;margin:0 0 6px;color:#43536b;background:#eef2fa;font-size:11px}
+ .compact .art-saveful .audience{background:#eeeaff;color:#513bca}
+ .compact .art-saveful h3 img{display:none}
+}
