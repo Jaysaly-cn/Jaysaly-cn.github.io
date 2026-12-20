@@ -52,3 +52,49 @@ import {fileURLToPath} from 'node:url';
 test('the interactive workspace module parses',()=>{
   execFileSync(process.execPath,['--check',fileURLToPath(new URL('./agent-workspace-app.mjs',import.meta.url))]);
 });
+import {createTask,advance,nextTurn} from './agent-tasks.mjs';
+import {freezeFile,verifyFile,approveDelivery,pack} from './agent-materials.mjs';
+test('device pickup is distinct from permission and delivery',()=>{
+ const task=createTask(6,{text:'整理需求',permission:true});
+ advance(task,'claim');
+ assert.equal(task.state,'permission');
+ assert.ok(task.ack);
+ assert.throws(()=>advance(task,'finish'));
+ advance(task,'deny');
+ assert.equal(task.state,'stopped');
+ assert.equal(task.run,undefined);
+ assert.throws(()=>advance(task,'allow'));
+});
+test('a retry obtains a new receipt without rewriting prior turns',()=>{
+ const old=createTask(6,{text:'阅读灯',employee:1},false);
+ const task=nextTurn(old,7,old.config.text,true);
+ advance(task,'claim');advance(task,'finish');advance(task,'accept');
+ assert.equal(task.run.receipt,task.ack);
+ assert.equal(task.turns[0].state,'blocked');
+ assert.equal(task.turns[0].ack,undefined);
+ assert.notEqual(task.id,old.id);
+ assert.equal(task.run.files.length,2);
+ assert.throws(()=>advance(task,'finish'));
+});
+test('losing a device after pickup never fabricates an artifact',()=>{
+ const task=createTask(8,{text:'整理需求',permission:true});
+ advance(task,'claim');advance(task,'allow');advance(task,'finish',false);
+ assert.equal(task.state,'blocked');
+ assert.ok(task.ack);assert.equal(task.run,undefined);
+});
+test('evidence must match the current content, byte count and revision',async()=>{
+ const file=await freezeFile('检查.md','原件');
+ assert.equal(file.size,6);
+ assert.equal(await verifyFile(file,'改稿'),false);
+ assert.equal(await verifyFile({...file,size:2},'原件'),false);
+ const delivery={status:'review',file,version:2};
+ const notes=[{checked:true,note:'核对范围'},{checked:true,note:'仍需验证'}];
+ assert.throws(()=>approveDelivery(delivery,notes));
+ delivery.evidence={...file,version:1};
+ assert.throws(()=>approveDelivery(delivery,notes));
+ delivery.evidence.version=2;
+ assert.throws(()=>approveDelivery(delivery,[]));
+ approveDelivery(delivery,notes);assert.equal(delivery.status,'accepted');
+ assert.throws(()=>approveDelivery(delivery,notes));
+ assert.equal(pack([file]).type,'application/zip');
+});

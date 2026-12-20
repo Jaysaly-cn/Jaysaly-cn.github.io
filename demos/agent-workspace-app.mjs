@@ -1,3 +1,5 @@
+import {helixPlatform} from './helix-platform.mjs';
+import {coWorkspace} from './coagents-workspace.mjs';
 import {transition,ready} from './agent-workspace-core.mjs';
 import {config,example,runPlan,simulate,prepare,groupFromRun,drafts,filesFor,checked,verdict,feedbackFor,names,actors,roles,fields} from './agent-workspace-flow.mjs';
 
@@ -5,6 +7,13 @@ const $=q=>document.querySelector(q);
 const app=$('#app'),sheet=$('#sheet');
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const glyphs={
+ dna:'M3 21C3 10 21 14 21 3M3 3c0 11 18 7 18 18M5 6h14M5 18h14M9 9h6M9 15h6',
+ search:'M10 3a7 7 0 1 0 0 14 7 7 0 1 0 0-14m5 12 6 6',square:'M3 3h18v18H3zM7 12l3 3 7-7',
+ right:'m9 6 6 6-6 6',panel:'M3 4h18v16H3zM10 4v16',edit:'m4 16 13-13 4 4-13 13-5 1zM14 6l4 4',
+ bot:'M5 7h14v12H5zM12 7V3H9M2 11v4m20-4v4M9 11v2m6-2v2M9 16h6',
+ cow:'M3 4v5l5 3 1 6 3 2 3-2 1-6 5-3V4M8 12l4 2 4-2M8 7l4 3 4-3M10 17h4',
+ attach:'M20 12l-8 8a6 6 0 0 1-8-8L14 2a4 4 0 0 1 6 6L10 18a2 2 0 0 1-3-3l9-9',
+ folder:'M3 6V4h7l2 3h9v13H3V6M9 14h6m-3-3v6',
  home:'M3 11 12 3l9 8v10h-6v-7H9v7H3z',arrow:'M3 12h17m-7-7 7 7-7 7',back:'M21 12H4m7-7-7 7 7 7',
  play:'M6 4v16l14-8z',box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10',
  flow:'M3 3h7v6H3zM14 15h7v6h-7zM6 9v9h8M14 3h7v6h-7zM10 6h4',
@@ -52,9 +61,10 @@ function tools(chat){
  const id=chat?'coagents':'helix';
  return `<div class="tools">${btn('about','模拟演示','','badge')}<a href="../cases/${id}.html" class="case">项目案例 ${icon('link')}</a>${ib('export','down','导出本次记录')}${ib('reset','undo','重新开始')}</div>`;
 }
-function go(chat){
+function go(chat,view='home'){
  if(running)return toast('请等待当前试运行结束。');
- history.pushState({},'',chat?'?view=coagents':'?view=helix');
+ const path=chat?'?view=coagents':'?view=helix';
+ history.pushState({},'',path+(view==='home'?'':'&scene='+view));
  render();
 }
 let cfg=config(),runs=[],running=false,zoom=1,selected=0,mode='setup',progress=[],current=null;
@@ -132,7 +142,7 @@ function paint(){
  $('#devices').textContent=cfg.offline?'模拟设备离线':'模拟设备在线';$('#devices').className=cfg.offline?'offline':'';
 }
 function runner(){
- app.innerHTML=`<header class="top">${brand(false)}<span class="divider"></span><h1>需求评审工作流</h1><span class="ver">v1.0.0</span>${tools(false)}
+ app.innerHTML=`<header class="top">${brand(false)}<span class="divider"></span>${btn('hx:home','任务','back','return-hx')}<h1>需求评审工作流</h1><span class="ver">v1.0.0</span>${tools(false)}
  ${btn('run',running?'运行中…':'试运行','play','primary',running?'disabled':'')}</header>
  <section id="workspace" class="studio"><aside class="rail">${ib('mode:setup','flow','工作流配置')}${ib('mode:history','time','历史记录')}${ib('mode:result','inbox','运行结果')}<div class="grow"></div>${ib('chat','chat','切换到 CoAgents')}<a href="agent-steps.html?view=helix" aria-label="手动部署" title="手动部署">${icon('gear')}</a></aside>
  <section class="canvas-area"><div class="canvas-head"><strong>编排画布</strong><span id="devices"></span><a href="agent-steps.html?view=helix">手动部署 ${icon('link')}</a></div>
@@ -164,7 +174,7 @@ async function run(){
   for(const i of indices)progress[i]=i===4&&data.offline?'bad':'done';
  }
  current=simulate(data,runs.length+1);runs.push(current);running=false;
- if(!isChat()){
+ if(!isChat()&&$('.studio')){
   paint();inspector();
   const b=$('[data-do=run]');b.disabled=false;b.innerHTML=icon('play')+'再次运行';
   $('#log-status').textContent=current.id;
@@ -174,8 +184,28 @@ async function run(){
 }
 
 let group,conversation,source,scope,composer='',target=0,editId=null;
+let roomName='',roomIndex=0,rooms=[];
+function storeRoom(){
+ rooms[roomIndex]={group,conversation,source,scope,composer,target,roomName,title:groupTitle(),status:pending()};
+}
+function selectRoom(i){
+ panelTab='work';storeRoom();roomIndex=i;
+ ({group,conversation,source,scope,composer,target,roomName}=rooms[i]);
+ close();go(true,'room');
+}
+function createRoom(){
+ const text=$('#new-text').value.trim(),name=$('#room-name').value.trim();
+ if(!name||!text)throw Error('请填写项目名称和目标。');
+ panelTab='work';storeRoom();roomIndex=rooms.length;roomName=name;
+ source=null;scope='';composer='';target=0;conversation=[];
+ group=transition(prepare('DeepSeek'),'goal',{text});
+ say(3,text);say(0,'我先整理产品需求，陈序核查研发风险。请确认本轮优先核对的范围。');
+ say(2,'我负责独立复核。原件修订后会重新核对。');
+ close();go(true,'room');
+}
 function say(who,text,files=[]){conversation.push({who,text,files,revision:group.revision});}
 function starter(){
+ panelTab='work';rooms=[];roomName='';roomIndex=0;
  source=null;scope='';group=transition(prepare('DeepSeek'),'goal',{text:example});
  conversation=[];composer='';target=0;
  say(3,example);say(0,'收到。我来整理使用场景和验收建议。预算口径还需要你确认一下。');
@@ -191,9 +221,10 @@ function deliver(){
  say(1,'研发清单已提交，未验证的内容仍按待确认处理。',[files[1].id]);
 }
 function handoff(){
- source=current;group=groupFromRun(current);conversation=[];composer='';scope='由 HeliX 移交';
+ panelTab='work';storeRoom();roomIndex=rooms.length;target=0;
+ source=transfer||current;transfer=null;roomName='移交评审 · '+source.id;group=groupFromRun(source);conversation=[];composer='';scope='由 HeliX 移交';
  say(3,group.goal);say(0,'已接收 '+source.id+' 的任务回执和两份原件，等待团队复核。');deliver();
- go(true);
+ go(true,'room');
 }
 function face(i){
  const colors=['#ffdccc','#c6ddfc','#ddd4ff','#17253e'];
@@ -230,9 +261,14 @@ function conversationPanel(){
 function team(){
  return actors.map((a,i)=>`<div class="member">${face(i)}<span>${a}<small>${fields[i]}</small></span>${i===3?'<small>负责人</small>':btn('mention:'+i,'@','','ib',`aria-label="提及${a}"`)}</div>`).join('');
 }
+let panelTab='work';
 function desk(){
  const files=filesFor(group);
- return `<section class="plan"><h3>交付进度 <small>${files.filter(checked).length} / 2 已复核</small></h3>
+ const tabs='<div class="room-tabs">'+[['work','待办'],['files','交付'],['members','成员'],['log','记录']].map(([id,label])=>btn('panel:'+id,label,'','',`aria-pressed="${id===panelTab}"`)).join('')+'</div>';
+ if(panelTab==='log')return tabs+'<ol class="journal">'+group.events.slice().reverse().map(e=>'<li>'+esc(e.message)+'</li>').join('')+'</ol>'+btn('journal','查看全部版本','time','outline');
+ if(panelTab==='members')return tabs+team();
+ if(panelTab==='files')return tabs+'<section><h3>交付与验收</h3>'+nextAction()+(group.files.length?group.files.slice().reverse().map(fileButton).join(''):'<p class="hint">确认范围后，原件会出现在这里。</p>')+'</section>';
+ return tabs+`<section class="plan"><h3>交付进度 <small>${files.filter(checked).length} / 2 已复核</small></h3>
  <div class="milestones">${['明确需求','团队交稿','独立复核','人工验收'].map((l,i)=>`<div class="${[true,files.length===2,ready(group),group.accepted][i]?'done':''}"><i>${icon('check')}</i>${l}</div>`).join('')}</div>
  ${nextAction()}
  ${files.length?btn('return','退回并说明修改要求','','backlog'):''}</section>
@@ -241,27 +277,33 @@ function desk(){
  <section><h3>参与成员 <small>4 人</small></h3>${team()}</section>
  ${source?`<section><h3>运行来源</h3><p>${source.id} / ${source.config.executor} / ${source.instance}</p></section>`:''}`;
 }
-function groupTitle(){return /阅读灯|台灯/.test(group.goal)?'阅读灯需求评审':/首发/.test(group.goal)?'新品首发评审':'需求评审项目'}
+function groupTitle(){return roomName||(/阅读灯|台灯/.test(group.goal)?'阅读灯需求评审':/首发/.test(group.goal)?'新品首发评审':'需求评审项目')}
 function chat(){
  const title=groupTitle();
- app.innerHTML=`<div class="chat-app"><aside class="navpane">${brand(true)}
- ${btn('goal','发布新要求','plus','new')}
- ${btn('pending','待处理 <b>'+(group.accepted?0:!filesFor(group).length?1:Math.max(1,2-filesFor(group).filter(checked).length))+'</b>','inbox','navitem')}
- ${btn('journal','项目记录','time','navitem')}
- <h4>项目群聊</h4>${btn('latest',title,'chat','navitem selected')}
- <h4>数字同事</h4>${actors.slice(0,3).map((a,i)=>`<button class="contact" data-do="mention:${i}">${face(i)}<span>${a}<small>${fields[i]}</small></span></button>`).join('')}
- <div class="grow"></div>${btn('helix','HeliX 运行台','flow','navitem')}<a href="../" class="navitem">${icon('back')}个人主页</a></aside>
- <section id="workspace" class="room"><header class="top">${ib('menu','menu','打开项目导航')}<div><h1>${title}</h1><small>4 位成员 · ${pending()}</small></div>${tools(true)}${ib('desk','inbox','交付与成员')}</header>
+ app.innerHTML=`<div class="chat-app">${co.side()}
+ <section id="workspace" class="room"><header class="top">${ib('menu','menu','打开项目导航')}${btn('co:home','工作台','back','room-home')}<div><h1>${esc(title)}</h1><small>4 位成员 · ${pending()}</small></div>${tools(true)}${btn('desk','<span>工作安排</span>','inbox','room-work','aria-label="工作安排"')}</header>
  <div class="talk"><section class="messages" aria-label="项目消息"><div class="transcript">${conversationPanel()}</div></section>
  <div class="composer"><form id="chat-form"><textarea rows="2" maxlength="600" aria-label="群消息" placeholder="输入消息，@ 同事查询进展，或发布新要求…">${esc(composer)}</textarea>
  <div><select aria-label="提及同事" id="target">${actors.slice(0,3).map((a,i)=>option(i,'@'+a,target)).join('')}</select>${btn('goal','新要求','plus','soft')}<button class="primary ib" aria-label="发送消息">${icon('up')}</button></div></form><small>合成群聊 · 同事按项目状态和模板回复，可编辑原件并作出验收决定</small></div></div></section>
  <aside class="desk">${desk()}</aside></div>`;
  const scroll=$('.messages');scroll.scrollTop=scroll.scrollHeight;
 }
+const viewName=()=>new URLSearchParams(location.search).get('scene')||'home';
+let transfer=null;
+const ui={app,icon,btn,ib,esc,modal,close,toast,save,tools,$,face,room:groupTitle,pending,
+ otherRooms:()=>{storeRoom();return rooms.flatMap((item,i)=>i===roomIndex?[]:[{title:item.title,status:item.status,i}])},
+ selectRoom,createRoom,show:view=>go(isChat(),view),
+ handoff:r=>{transfer=r;return act('handoff')}};
+const hx=helixPlatform(ui),co=coWorkspace(ui);
 function render(){
  document.body.dataset.view=isChat()?'coagents':'helix';
- document.title=isChat()?'CoAgents · 数字同事协作':'HeliX · 需求评审工作流';
- if(isChat())chat();else runner();
+ document.title=isChat()?'CoAgents · 数字同事协作':'HeliX · 数字员工运行平台';
+ const view=viewName();
+ if(isChat()){
+   if(['room','files','revision','approve'].includes(view))chat();else co.home();
+ }else if(['canvas','serial','offline'].includes(view))runner();
+ else hx.start(view);
+
 }
 function revision(reason=''){
  scope='';
@@ -313,22 +355,24 @@ function acceptBox(){
  <div class="row">${btn('return','退回修改','','outline')}${btn('approve','确认验收','check','primary')}</div>`);
 }
 function reset(){
- if(isChat())starter();else{cfg=config();runs=[];current=null;mode='setup';progress=[];zoom=1;selected=0;pos=placement()}
+ if(isChat()){starter();co.reset()}else{hx.reset();cfg=config();runs=[];current=null;mode='setup';progress=[];zoom=1;selected=0;pos=placement()}
  close();render();toast('已重置当前演示');
 }
 
 function act(action){
  const [a,arg,part]=action.split(':'),n=Number(arg);
- if(a==='close')return safeClose();
+ if(a==='close'){transfer=null;return safeClose();}
  if(a==='discard'){close();return}
- if(a==='about')return modal('关于这次演示',`<div class="row">${btn('export','导出记录','down','outline')}${btn('reset','重新开始','undo','outline')}</div><p>${notice}</p><p>${isChat()?'在项目群确认范围，打开产品与研发原件，扮演独立复核人填写意见，最后以负责人身份验收。':'切换串行或并行，在模拟设备上试运行。离线后再次试运行，观察回执变化，再恢复设备并重试。'}</p><a class="outline" href="agent-steps.html?view=${isChat()?'coagents':'helix'}">逐步体验部署与复核 ${icon('link')}</a>`);
+ if(a==='hx'&&!running)return hx.act(action.split(':').slice(1));
+ if(a==='co')return co.act(action.split(':').slice(1));
+ if(a==='about')return modal('关于这次演示',`<div class="row">${btn('export','导出记录','down','outline')}${btn('reset','重新开始','undo','outline')}</div><p>${notice}</p><p>${isChat()?'从待办核查原件、接手材料或审核经验。也可以进入项目群，确认范围、独立复核并由负责人验收。':'从任务工作集处理权限或掉线，也可新建任务，选择数字员工发送。任务编排页可以切换串行和并行。'}</p><a class="outline" href="agent-steps.html?view=${isChat()?'coagents':'helix'}">逐步体验部署与复核 ${icon('link')}</a>`);
  if(a==='export'){
   if(changed())return safeClose();
-  save('agent-session.json',JSON.stringify({kind:'synthetic-workflow-demo',realModel:false,realDevice:false,runs,group,source,conversation},null,2));return;
+  storeRoom();save('agent-session.json',JSON.stringify({kind:'synthetic-workflow-demo',realModel:false,realDevice:false,runs,group,source,conversation,rooms,helix:hx.data(),workspace:co.data()},null,2));return;
  }
  if(running)return toast('请等待当前试运行结束。');
- if(a==='reset')return modal('重新开始？',`<p>清空当前${isChat()?'项目群的消息与交付':'画布配置和运行历史'}。另一个工作台保持原状。</p><div class="row">${btn('close','取消','','outline')}${btn('confirm-reset','重置当前演示','','primary')}</div>`);
- if(a==='confirm-reset')return reset();
+ if(a==='reset')return modal('重新开始？',`<p>清空当前${isChat()?'工作台的所有项目群、验收及经验记录':'任务、设备、画布配置和运行历史'}。另一个工作台保持原状。</p><div class="row">${btn('close','取消','','outline')}${btn('confirm-reset','重置当前演示','','primary')}</div>`);
+ if(a==='confirm-reset'){transfer=null;return reset();}
  if(a==='chat'||a==='helix'){close();go(a==='chat');return}
  if(a==='mode'){mode=arg;inspector();return}
  if(a==='smaller'||a==='larger'||a==='fit'){
@@ -350,13 +394,25 @@ function act(action){
  }
  if(a==='get'){save(arg+'-'+names[part]+'.md',runs.find(x=>x.id===arg).files[part],'text/markdown');return}
  if(a==='handoff'){
+  if($('.studio'))transfer=null;
   if(group.files.length||group.revision>1||conversation.length>3||composer)
-   return modal('用这次结果开始新一轮协作？',`<p>继续将替换当前演示群。可先导出已有记录。</p><div class="row">${btn('export','导出已有记录','down','outline')}${btn('confirm-handoff','确认移交','','primary')}</div>`);
+   return modal('用这次结果开始新一轮协作？',`<p>会为这次移交新建评审群。原群和文件仍可从项目列表打开。</p><div class="row">${btn('export','导出已有记录','down','outline')}${btn('confirm-handoff','确认移交','','primary')}</div>`);
   return handoff();
  }
  if(a==='confirm-handoff'){close();return handoff()}
- if(a==='menu')return modal('项目导航',`<div class="stack">${btn('goal','发布新要求','plus')}${btn('journal','项目记录','time')}${btn('helix','HeliX 运行台','flow')}${btn('export','导出记录','down')}${btn('reset','重新开始','undo')}<a href="../cases/coagents.html">CoAgents 项目案例</a><a href="../">个人主页</a></div>`);
- if(a==='desk')return modal('交付与成员',`<div class="mobile-desk">${desk()}</div>`);
+ if(a==='menu')return modal('项目导航',`<div class="stack">${btn('co:home','工作台','inbox')}${btn('goal','发布新要求','plus')}${btn('journal','项目记录','time')}${btn('helix','HeliX 运行台','flow')}${btn('export','导出记录','down')}${btn('reset','重新开始','undo')}<a href="../cases/coagents.html">CoAgents 项目案例</a><a href="../">个人主页</a></div>`);
+ if(a==='panel'){
+  panelTab=arg;
+  if($('.mobile-desk'))$('.mobile-desk').innerHTML=desk();
+  if($('.desk'))$('.desk').innerHTML=desk();
+  return;
+ }
+ if(a==='desk'){
+  if(innerWidth<=1150)return modal('工作安排',`<div class="mobile-desk">${desk()}</div>`);
+  const hidden=$('.chat-app').classList.toggle('fold');
+  $('.room-work span').textContent=hidden?'工作安排':'收起工作';
+  return;
+ }
  if(a==='latest'){$('.messages').scrollTop=$('.messages').scrollHeight;return}
  if(a==='pending'){
   if(group.accepted)return toast('当前项目已验收。');
@@ -440,8 +496,14 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{
  const t=e.target;
+ if(t.id?.startsWith('hx-'))hx.input(t);
+ if(t.id==='co-find'){
+  const list=[...document.querySelectorAll('.co-match')];
+  list.forEach(b=>b.hidden=!b.textContent.includes(t.value.trim()));
+  $('#co-none').hidden=list.some(b=>!b.hidden);
+ }
  if(t.id==='task'){cfg.text=t.value;invalidate()}
- if(t.id==='editor'){
+ if(t.id==='editor'&&$('#dirty')){
   const dirty=changed();$('[data-do^="save:"]').disabled=!dirty;
   $('#dirty').textContent=dirty?'有未保存的修改。':'改稿后需要重新复核。';
   if($('#review button.primary'))$('#review button.primary').disabled=dirty;
@@ -450,6 +512,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
  const t=e.target;
+ if(t.id==='co-file'&&t.files.length)co.checkUpload(t.files[0]).catch(fail);
  if(['order','device','executor','offline'].includes(t.id)){
   cfg[t.id]=t.id==='offline'?t.checked:t.value;invalidate();
  }
@@ -477,6 +540,10 @@ document.addEventListener('submit',e=>{
  }catch(err){fail(err)}
 });
 document.addEventListener('keydown',e=>{
+ if(!sheet.open&&$('.hx-shell')&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();act('hx:search');return}
+ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&['hx-prompt','hx-reply'].includes(e.target.id)){
+  e.preventDefault();$('.hx-send .primary,.hx-follow .primary')?.click();return;
+ }
  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.target.matches('#chat-form textarea')){
   e.preventDefault();$('#chat-form').requestSubmit();
  }

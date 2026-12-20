@@ -25,7 +25,9 @@ bundle = subprocess.check_output(
 shell = read("agent-workspace.html").replace('<link rel="icon" href="../favicon.svg">', '')
 shell = shell.replace('<link rel="stylesheet" href="agent-studio.css">',
                       '<style>' + read("agent-studio.css") + '</style>')
-shell = shell.replace('<script type="module" src="agent-workspace-app.mjs"></script>', '')
+shell = shell.replace('<script type="module" src="agent-workspace-app.mjs?v=platform"></script>', '')
+shell = shell.replace('<link rel="stylesheet" href="agent-native.css">',
+                      '<style>' + read("agent-native.css") + '</style>')
 bundle = bundle.replace('</script', r'<\/script')
 site = 'https://jaysaly-cn.github.io/'
 with zipfile.ZipFile(root.parent / 'assets/agent-workspaces.zip', 'w') as archive:
